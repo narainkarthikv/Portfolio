@@ -5,6 +5,13 @@ All notable changes to this portfolio are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.3.1] - 2026-12-08
+
+### Changed
+
+- Refined the blog page title metadata to use the portfolio identity consistently.
+- Refreshed the generated CV PDF and updated its presentation to match the latest professional profile.
+
 ## [1.3.0] - 2026-11-10
 
 ### Added
