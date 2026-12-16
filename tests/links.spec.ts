@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 test('critical external links are present and safe', async ({ page }) => {
   await page.goto('/');
 
-  const resumeLink = page.getByRole('link', { name: /View resume/i });
+  const resumeLink = page.getByRole('link', { name: /Resume\/CV/i });
   await expect(resumeLink).toHaveAttribute('href', '/narainkarthik-cv.pdf');
   await expect(resumeLink).toHaveAttribute('target', '_blank');
 

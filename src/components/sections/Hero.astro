@@ -3,32 +3,22 @@ import { basics } from '@cv'
 import Section from '@/components/Section.astro'
 import { Icon } from 'astro-icon/components'
 
-const {
-  name,
-  fullName,
-  animated_secondary_initial_label,
-  animated_main_label,
-  animated_secondary_final_label,
-  image,
-  location,
-} = basics
-const { city, region } = location
+const { name, fullName, label, image } = basics
 ---
 
 <Section>
-  <div class="min-w-[275px]">
+  <div class="w-full min-w-[275px] max-w-md">
     <section
       id="about"
       aria-label="About me"
-      class="group flex gap-2 sm:-rotate-2 flex-col rounded-3xl bg-skin-muted sm:bg-skin-button-muted p-4 transition-all sm:hover:rotate-0 sm:hover:bg-skin-muted"
+      class="group profile-card flex w-full flex-col gap-3 rounded-3xl border border-skin-hue/15 bg-skin-muted p-4 shadow-lg shadow-black/5 transition-colors sm:bg-skin-button-muted"
     >
-      <div class="flex items-center text-center gap-4">
-        <figure class='print:hidden'>
+      <div id="heroIdentity" class="flex min-w-0 items-center gap-4">
+        <figure id="heroPortrait" class='print:hidden'>
           <img
-            data-ccursor="lift"
-            class='scale-110 sm:grayscale sm:scale-100 transition-all sm:group-hover:scale-110 sm:group-hover:grayscale-0'
-            height={600}
-            width={600}
+            class='rounded-2xl object-cover'
+            height={360}
+            width={360}
             id="profileImage"
             data-default-src={image}
             data-luffy-src="/luffy-pfp.webp"
@@ -39,60 +29,39 @@ const { city, region } = location
             fetchpriority="high"
           />
         </figure>
-        <div class="flex flex-col items-center">
+        <div id="heroHeading" class="flex flex-col items-center">
           <h1
             id="heroName"
             data-default-value={fullName ?? name}
-            data-luffy-value="ナラインカルティク"
-            class="hover:hover-grad-text font-semibold"
+            data-luffy-value={'ナライン\nカルティク'}
+            class="font-semibold text-skin-base"
           >
             {fullName ?? name}
           </h1>
-          <div class="overflow-hidden mt-1">
-            <div class="font-roboto-condensed font-bold lowercase text-xl lg:text-[1rem] lg:leading-[1rem]">
-              <div class="group/subtitle relative flex gap-1 hover:gap-3 active:gap-5 transition-all">
-                <div class="transition-all duration-450 ease-in-out group-hover/subtitle:-translate-y-16">
-                  <p
-                    id="secondaryInitialLabel"
-                    data-default-value={animated_secondary_initial_label}
-                    data-luffy-value="海賊王"
-                    class="font-roboto-condensed font-medium lowercase text-xl lg:text-[1rem] lg:leading-[1rem]"
-                  >
-                    {animated_secondary_initial_label}
-                  </p>
-                </div>
-                <div class="absolute inset-x-0 top-0 w-max translate-y-16 transition-all duration-450 ease-in-out group-hover/subtitle:translate-y-0">
-                  <p
-                    id="secondaryFinalLabel"
-                    data-default-value={animated_secondary_final_label}
-                    data-luffy-value="海賊王"
-                    class="font-roboto-condensed font-bold lowercase text-xl lg:text-[1rem] lg:leading-[1rem] bg-clip-text text-transparent bg-gradient-to-r from-red-500 to-red-700"
-                  >
-                    {animated_secondary_final_label}
-                  </p>
-                </div>
-                <p
-                  id="mainLabel"
-                  data-default-value={animated_main_label}
-                  data-luffy-value="におれはなる"
-                >
-                  {animated_main_label}
-                </p>
-              </div>
-            </div>
+          <div id="heroSubtitle" class="flex flex-col">
+            <p
+              id="mainLabel"
+              data-default-value={label}
+              data-luffy-value={label}
+              class="font-semibold text-skin-hue"
+            >
+              {label}
+            </p>
+            <p
+              id="heroTagline"
+              data-default-value=""
+              data-luffy-value="海賊王におれはなる"
+              aria-hidden="true"
+            ></p>
           </div>
         </div>
-      </div>
-      <div data-ccursor="noPadding" class='flex w-max gap-2 py-1 px-2 text-sm text-skin-muted'>
-        <Icon class='print:hidden sm:group-hover:text-skin-hue' name='mdi:world' width={20} height={20} />
-        {city}, {region}
       </div>
     </section>
   </div>
   <div class='flex gap-6 print:hidden'>
         <div
           aria-label="Social media"
-          class="flex group/social flex-wrap justify-evenly sm:h-40 sm:w-36 w-full h-min sm:flex-col rounded-3xl p-4 transition-all rotate-0 bg-skin-muted sm:bg-skin-button-muted sm:-rotate-2 sm:hover:rotate-0 sm:hover:bg-skin-muted"
+          class="flex group/social flex-wrap justify-evenly sm:h-40 sm:w-36 w-full h-min sm:flex-col rounded-3xl p-4 transition-[transform,background-color] rotate-0 bg-skin-muted sm:bg-skin-button-muted sm:-rotate-2 sm:hover:rotate-0 sm:hover:bg-skin-muted"
         >
           {
             basics.profiles.map(({network, url, icon, color}) => {
@@ -110,7 +79,7 @@ const { city, region } = location
                   data-umami-event={`${network} click`}
                   id={network}
                 >
-                  <Icon name={icon} width={28} height={28} style={`color: ${color ?? 'currentColor'}`} class='transition-all sm:group-hover/social:scale-110' aria-label={network}/>
+                  <Icon name={icon} width={28} height={28} style={`color: ${color ?? 'currentColor'}`} class='transition-transform sm:group-hover/social:scale-110' aria-label={network}/>
                 </a>
               )
             })
@@ -118,7 +87,7 @@ const { city, region } = location
         </div>
         
         <div
-          class="footer-button flex h-40 w-36 flex-col place-items-center rounded-3xl sm:bg-skin-muted p-4 transition-all rotate-0 bg-skin-muted sm:rotate-2 sm:hover:rotate-0 sm:hover:bg-skin-button-accent text-skin-hue sm:hover:text-skin-inverted max-sm:hidden print:hidden" data-ccursor="lift"
+          class="footer-button flex h-40 w-36 flex-col place-items-center rounded-3xl sm:bg-skin-muted p-4 transition-[transform,background-color,color] rotate-0 bg-skin-muted sm:rotate-2 sm:hover:rotate-0 sm:hover:bg-skin-button-accent text-skin-hue sm:hover:text-skin-inverted max-sm:hidden print:hidden" data-ccursor="lift"
         >
           <Icon name='ri:command-fill' class='flex-1 w-1/2'/>
           <p class="font-mono font-bold text-center">Open options</p>
@@ -138,6 +107,160 @@ const { city, region } = location
 
   h1 {
     @apply text-4xl font-bold print:text-3xl;
+  }
+
+  #about {
+    box-sizing: border-box;
+    min-height: 0;
+    border-color: rgb(var(--color) / 0.16);
+    box-shadow: 0 12px 32px rgb(0 0 0 / 0.08);
+  }
+
+  #heroIdentity {
+    width: 100%;
+    gap: 1rem;
+  }
+
+  #heroPortrait {
+    box-sizing: border-box;
+    aspect-ratio: 1;
+    flex: 0 0 clamp(5.5rem, 25vw, 6.75rem);
+    width: clamp(5.5rem, 25vw, 6.75rem);
+    margin: 0;
+  }
+
+  #profileImage {
+    box-sizing: border-box;
+    display: block;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+  }
+
+  #heroHeading {
+    flex: 1 1 auto;
+    min-width: 0;
+    align-items: flex-start;
+    gap: 0.25rem;
+  }
+
+  #heroName {
+    width: 100%;
+    text-align: left;
+    font-size: clamp(1.5rem, 5vw, 2.25rem);
+    line-height: 1.1;
+  }
+
+  #heroName,
+  #mainLabel,
+  #heroTagline {
+    background-image: linear-gradient(
+      to right,
+      currentColor,
+      currentColor 33%,
+      rgb(var(--color-button-accent)) 66%,
+      color-mix(
+        in srgb,
+        rgb(var(--color-button-accent)) 78%,
+        rgb(var(--color-text-base)) 22%
+      ) 82%,
+      currentColor
+    );
+    background-position: left;
+    background-size: 300% 100%;
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    transition: background-position 420ms ease;
+  }
+
+  @media (hover: hover) and (min-width: 640px) {
+    #about:hover #heroName,
+    #about:hover #mainLabel,
+    #about:hover #heroTagline {
+      background-position: right;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #heroName,
+    #mainLabel,
+    #heroTagline {
+      transition: none;
+    }
+  }
+
+  #heroSubtitle {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    overflow: visible;
+    max-width: 100%;
+    margin-top: 0;
+  }
+
+  #mainLabel {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.3;
+  }
+
+  #heroTagline {
+    display: none;
+    margin: 0;
+    color: rgb(var(--color-text-muted));
+    font-size: 0.8rem;
+    line-height: 1.25;
+  }
+
+  @media (max-width: 360px) {
+    #heroPortrait {
+      flex-basis: 5.5rem;
+      width: 5.5rem;
+    }
+
+    #heroName {
+      font-size: 1.2rem;
+    }
+
+    #heroSubtitle {
+      gap: 0.1rem;
+    }
+
+    #mainLabel,
+    #heroTagline {
+      font-size: 0.7rem;
+    }
+  }
+
+  @media (min-width: 640px) {
+    #heroPortrait {
+      flex-basis: 8rem;
+      width: 8rem;
+    }
+  }
+
+  :global(body[data-theme='luffy'] #heroName) {
+    white-space: pre-line;
+    font-size: 1.5rem;
+    line-height: 1.2;
+  }
+
+  :global(body[data-theme='luffy'] #heroTagline) {
+    display: none;
+  }
+
+  @media (min-width: 361px) {
+    :global(body[data-theme='luffy'] #heroTagline) {
+      display: block;
+    }
+  }
+
+  @media (max-width: 360px) {
+    :global(body[data-theme='luffy'] #heroName) {
+      font-size: 1.2rem;
+    }
   }
 
   h2 {

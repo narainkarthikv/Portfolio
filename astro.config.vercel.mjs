@@ -7,6 +7,7 @@ import playformCompress from '@playform/compress';
 
 // https://astro.build/config
 export default defineConfig({
+  build: { inlineStylesheets: 'always' },
   integrations: [
     tailwind(),
     icon({
