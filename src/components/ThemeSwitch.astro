@@ -2,29 +2,30 @@
 import { Icon } from 'astro-icon/components'
 ---
 
-<div class='inline-flex items-center print:hidden'>
+<div class='flex w-full min-w-0 items-center print:hidden'>
   <div
-    class='group/theme flex cursor-pointer items-center gap-2 rounded-md bg-transparent'>
+    class='group/theme flex min-w-0 flex-1 cursor-pointer items-center gap-1.5 rounded-md bg-transparent sm:gap-2'>
     <button
       data-ccursor="lift"
       id='themeSwitch'
-      class='cursor-default'
+      class='inline-flex size-6 shrink-0 items-center justify-center cursor-default sm:size-7'
       aria-label='Toggle dark mode'>
       <i
         class='flex items-center gap-1 text-sm font-medium leading-6 text-skin-base transition-transform duration-300 ease-in-out group-hover/theme:rotate-45'>
         <Icon
           name='ri:moon-fill'
-          class='hidden dark:block sm:hover:text-skin-hue'
-          width={28}
-          height={28}
+          class='hidden size-6 dark:block sm:size-7 sm:hover:text-skin-hue'
+          width={24}
+          height={24}
         />
-        <Icon name='ri:sun-fill' class='dark:hidden' width={28} height={28} />
+        <Icon name='ri:sun-fill' class='size-6 dark:hidden sm:size-7' width={24} height={24} />
       </i>
     </button>
     <select
       data-ccursor
       id='themeSelect'
-      class='block w-full rounded-md border-0 bg-transparent py-1.5 pl-3 pr-10 ring-1 ring-inset ring-skin-muted focus:ring-2 focus:ring-skin-hue sm:text-sm sm:leading-6 text-skin-base hover:cursor-default'>
+      aria-label='Select theme'
+      class='block min-w-0 max-w-24 flex-1 rounded-md border-0 bg-transparent py-1 pl-2 pr-6 text-sm leading-5 ring-1 ring-inset ring-skin-muted focus:ring-2 focus:ring-skin-hue text-skin-base hover:cursor-default sm:max-w-none sm:py-1.5 sm:pl-3 sm:pr-8 sm:text-sm sm:leading-6'>
       <option value='blue'>Blue</option>
       <option value='green'>Green</option>
       <option value='orange'>Orange</option>
@@ -149,12 +150,7 @@ import { Icon } from 'astro-icon/components'
   }
 
   function updateHeroSubtitle(themeValue: string) {
-    const elements = [
-      'secondaryInitialLabel',
-      'secondaryFinalLabel',
-      'mainLabel',
-      'heroName',
-    ]
+    const elements = ['mainLabel', 'heroTagline', 'heroName']
 
     elements.forEach(id => {
       const el = document.getElementById(id) as HTMLElement | null

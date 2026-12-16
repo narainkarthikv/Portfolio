@@ -5,6 +5,30 @@ All notable changes to this portfolio are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.4.0] - 2026-12-17
+
+### Added
+
+- Expanded the Chromium Playwright suite with portfolio content, SEO metadata, responsive behavior, project interactions, themes, navigation, and smoke coverage.
+- Added `/llms.txt` with portfolio, experience, project, and social profile details, and linked it from the page metadata.
+- Added baseline Content Security Policy and security headers for Netlify and Vercel deployments.
+- Added responsive WebP variants of the Luffy profile image.
+
+### Changed
+
+- Refreshed the profile header, Skills, Projects, Certifications, Blog, and resume controls for clearer behavior across themes and screen sizes.
+- Improved mobile project case-study navigation and skill presentation, and refined hover and focus feedback across content cards.
+- Updated CV and portfolio experience, responsibilities, skill levels, project descriptions, and technology capitalization; regenerated the resume PDF.
+- Self-hosted Sora fonts and configured Astro to inline stylesheets; separated project and Luffy interactions into dedicated scripts.
+- Updated favicon and PWA assets, and aligned Astro build configuration with static output and deployment-specific settings.
+- Restricted CI lint, build, and Chromium E2E jobs to pull requests from `develop` into `main`.
+
+### Fixed
+
+- Corrected responsive profile image sizing and Japanese name wrapping in the Luffy theme.
+- Fixed mobile theme selector sizing, project navigation visibility, and Nmoji case-study tab controls.
+- Refined Blog and certification hover states and prevented project-card hover effects from escaping their containers.
+
 ## [1.3.1] - 2026-12-08
 
 ### Changed

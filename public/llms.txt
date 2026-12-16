@@ -1,0 +1,41 @@
+# Narain Karthik
+
+> Narain Karthik is an AI-Augmented Software Engineer based in Coimbatore, India. With 2+ years of experience, he turns product needs into dependable software and improves delivery through clearer team handoffs, faster releases, and automation of repetitive customer workflows.
+
+Base URL: https://narainkarthikv.com/
+
+Narain turns product requirements and operational needs into reliable software. He connects planning and design to implementation, streamlines releases, and automates customer lead intake—using AI-assisted engineering and cloud delivery to improve team handoffs, delivery speed, and day-to-day workflows.
+
+### Experience
+
+- **AI-Augmented Software Engineer, ConnIT Labs** — October 2025–Present. Integrates Claude with Jira and Claude Design through MCP to sync specifications to code, reducing handoff time by 20%; builds GitHub Actions pipelines on GCP that cut release time and build failures by 30%; ships TypeScript, React, and PostgreSQL features with AI workflows, improving delivery by 25%; and automates Bigin CRM email-to-enquiry parsing to convert customer leads and reduce manual work by 80%.
+- **Associate Software Developer, Vegas Consulting** — September 2024–September 2025. Built reusable React interfaces and REST APIs, automated deployments with GitHub Actions, introduced branch protections, and improved bundle size, accessibility, and SEO.
+
+### Education
+
+- **B.E. in Electronics and Communication Engineering**, Bannari Amman Institute of Technology, 2020–2024.
+
+### Core Technologies
+
+TypeScript, JavaScript, React, Astro, Node.js, Express, PostgreSQL, MongoDB, Tailwind CSS, Google Cloud Platform (GCP), Azure, Docker, Kubernetes, GitHub Actions, Claude, Claude Design, and MCP.
+
+## Portfolio Pages
+
+- [Portfolio homepage](https://narainkarthikv.com/): Professional profile, experience, skills, education, certifications, and featured projects.
+- [Blog](https://narainkarthikv.com/blog): Technical articles and engineering notes.
+
+## Featured Projects
+
+- [FitProgressr](https://fitprogressr.netlify.app/): Full-stack MERN fitness tracker for logging workouts, setting goals, and earning XP and achievement badges. Source: [GitHub](https://github.com/narainkarthikv/fitprogressr).
+- [Ownlyst](https://ownlyst.netlify.app/): Private, browser-only notes workspace with Grid, Kanban, Table, and Roadmap views plus JSON and CSV backups. Source: [GitHub](https://github.com/narainkarthikv/ownlyst).
+- [Nmoji](https://nmoji.netlify.app/): Local-first emoji search with contextual suggestions, virtual scrolling, and one-click copy. Source: [GitHub](https://github.com/narainkarthikv/nmoji).
+- [Contribution Cards](https://contribution-cards.netlify.app/): Open-source contributor showcase with community metrics, impact rankings, cached GitHub data, and shareable profile cards. Source: [GitHub](https://github.com/narainkarthikv/contribution-cards).
+- [Markdown Shop](https://markdownshop.netlify.app/): GitHub README toolkit with a live Markdown editor, templates, profile visuals, badges, and guided writing prompts. Source: [GitHub](https://github.com/narainkarthikv/markdown-shop).
+
+## Social Profiles
+
+- [LinkedIn](https://www.linkedin.com/in/narainkarthik-vellingiri/)
+- [GitHub](https://github.com/narainkarthikv)
+- [Medium](https://narainkarthikv.medium.com/)
+- [Portfolio Blog](https://narainkarthikv.com/blog)
+- [Email](mailto:narainkarthik812@gmail.com)

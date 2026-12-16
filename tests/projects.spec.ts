@@ -59,7 +59,7 @@ test('project cards expose their interactions and case studies', async ({
   await expect.poll(() => flipShell.evaluate((shell) => getComputedStyle(shell).transform)).not.toBe('none');
   await expect.poll(() => flipShell.evaluate((shell) => getComputedStyle(shell).transitionDuration)).toContain('1.2s');
   await expect(
-    activeCard.getByRole('tablist', { name: /Desktop case study tabs/i })
+    activeCard.getByRole('tablist', { name: /Case study tabs/i })
   ).toBeVisible();
 
   const caseStudyTab = activeCard.getByRole('tab', { name: /UX and DX/i });
@@ -72,12 +72,16 @@ test('mobile projects support coverflow navigation by buttons and swipe', async 
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
 
+  const projectsRoot = page.locator('.projects-coverflow');
+  await projectsRoot.scrollIntoViewIfNeeded();
+
   const previous = page.getByRole('button', { name: 'View previous project' });
   const next = page.getByRole('button', { name: 'View next project' });
   await expect(previous).toBeVisible();
   await expect(next).toBeVisible();
 
-  const activeCard = page.locator('.project-card.is-active');
+  const activeCard = page.locator('.project-card.is-active').first();
+  await expect(activeCard).toBeVisible();
   const initialCard = await activeCard.locator('.project-card-front .project-card-title').innerText();
   const track = page.locator('.projects-track');
   const mobileLayout = await track.evaluate((element) => {

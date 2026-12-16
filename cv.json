@@ -9,7 +9,7 @@
       "Narainkarthik",
       "Wisdom Fox"
     ],
-    "label": "AI Augmented Software Engineer",
+    "label": "AI-Augmented Software Engineer",
     "animated_main_label": "developer",
     "animated_secondary_initial_label": "software",
     "animated_secondary_final_label": "full-stack",
@@ -96,41 +96,36 @@
   "work": [
     {
       "name": "ConnIT Labs",
-      "position": "AI-augmented Software Engineer",
+      "position": "AI-Augmented Software Engineer",
       "location_type": "Remote",
       "location": "IN",
       "url": "https://www.linkedin.com/company/connit-labs/",
       "startDate": "2025-10-01",
       "endDate": null,
-      "summary": "AI-augmented Software Engineer focused on using Claude and Claude MCP throughout the product lifecycle, from Jira sprint planning and Figma design through development, testing, and deployment, while improving software delivery efficiency with AI-driven CI/CD pipelines on Google Cloud Platform.",
+      "summary": "Build TypeScript, React, and PostgreSQL product features with Claude-assisted workflows, GCP delivery pipelines, and CRM automation.",
       "responsibilities": [
-        "Used Claude MCP across Jira sprint planning, Figma handoff, development, testing, and deployment workflows",
-        "Built and maintained full-stack product features with AI-assisted development and testing practices",
-        "Developed AI-augmented CI/CD pipelines on Google Cloud Platform using GitHub Actions",
-        "Improved software delivery efficiency by streamlining repetitive development, release, and deployment workflows",
-        "Collaborated with product and engineering teams to deliver reliable releases across the full product lifecycle"
+        "Integrated Claude with Jira and Claude Design via MCP to sync specs to code, cutting handoff time by 20%.",
+        "Built reliable GitHub Actions pipelines on GCP, cutting release time and build failures by 30%.",
+        "Shipped app features using TypeScript, React, and PostgreSQL with AI workflows, improving delivery by 25%.",
+        "Automated Bigin CRM email-to-enquiry parsing, converting customer leads and cutting manual work by 80%.",
+        "Partnered with product and engineering teams to ship bi-weekly production releases on schedule."
       ],
-      "achievements": [
-        "Integrated Claude MCP into the product lifecycle from Jira planning and Figma design through development code, testing, and deployment, improving end-to-end delivery efficiency by 20%",
-        "Built AI-augmented GitHub Actions pipelines on Google Cloud Platform to streamline releases and improve delivery reliability by 30%"
-      ],
+      "achievements": [],
       "skills": {
         "Claude": "simple-icons:claude",
-        "Confluence": "simple-icons:confluence",
         "Docker": "mdi:docker",
         "Express": "simple-icons:express",
         "GCP": "simple-icons:googlecloud",
         "Git": "mdi:git",
         "GitHub": "mdi:github",
         "GitHub Actions": "simple-icons:githubactions",
-        "HTML5": "simple-icons:html5",
         "Jira": "simple-icons:jira",
-        "Kubernetes": "mdi:kubernetes",
         "PostgreSQL": "simple-icons:postgresql",
         "Postman": "simple-icons:postman",
         "React": "simple-icons:react",
         "Tailwind": "mdi:tailwind",
-        "Typescript": "simple-icons:typescript"
+        "TypeScript": "simple-icons:typescript",
+        "WordPress": "simple-icons:wordpress"
       }
     },
     {
@@ -141,41 +136,33 @@
       "url": "https://www.linkedin.com/company/vegas-consulting/",
       "startDate": "2024-09-02",
       "endDate": "2025-09-30",
-      "summary": "Entry-level Cloud and DevOps practitioner with hands-on experience in Azure, Google Cloud Platform, and GitHub Actions, focused on developing reliable applications, managing cloud resources, and improving software delivery through CI/CD automation.",
+      "summary": "Built reusable React interfaces and REST APIs, and improved delivery reliability through CI/CD automation and repository governance.",
       "responsibilities": [
-        "Developed scalable front-end applications using modern JavaScript frameworks, improving page load performance",
-        "Designed reusable and responsive UI components, reducing duplicate code and improving development efficiency",
-        "Optimized front-end performance, accessibility, and SEO, increasing Lighthouse scores",
-        "Integrated business logic with data-driven user interfaces, reducing UI-related defects",
-        "Collaborated with cross-functional teams to deliver production-ready features within defined timelines"
+        "Built reusable React UI components and REST APIs, cutting duplicate codebase logic by 25%.",
+        "Automated builds and deployments with GitHub Actions, cutting release effort by 15% and rollbacks by 10%.",
+        "Enforced branch protections and rulesets, reducing production issues from improper merges by 20%.",
+        "Optimized bundle size, accessibility, and SEO, boosting Lighthouse performance scores by 25%."
       ],
-      "achievements": [
-        "Implemented CI/CD pipelines with GitHub Actions to automate application builds and deployments, reducing release effort by 15%",
-        "Managed cloud application deployments on Google Cloud Platform and Microsoft Azure, improving environment stability by 5%",
-        "Applied Git repository governance using branch protections and rulesets, reducing production issues caused by improper merges by 20%",
-        "Improved deployment reliability and release consistency through DevOps automation, decreasing rollback incidents by 10%"
-      ],
+      "achievements": [],
       "skills": {
         "Azure": "simple-icons:microsoftazure",
         "Bootstrap": "simple-icons:bootstrap",
         "Confluence": "simple-icons:confluence",
         "Docker": "mdi:docker",
         "Express": "simple-icons:express",
-        "GCP": "simple-icons:googlecloud",
         "Git": "mdi:git",
         "GitHub": "mdi:github",
         "GitHub Actions": "simple-icons:githubactions",
         "HTML5": "simple-icons:html5",
         "Jira": "simple-icons:jira",
         "JavaScript": "simple-icons:javascript",
-        "Kubernetes": "mdi:kubernetes",
         "MUI": "simple-icons:mui",
         "PostgreSQL": "simple-icons:postgresql",
         "Postman": "simple-icons:postman",
         "React": "simple-icons:react",
         "Tailwind": "mdi:tailwind",
-        "Typescript": "simple-icons:typescript",
-        "Wordpress": "simple-icons:wordpress"
+        "TypeScript": "simple-icons:typescript",
+        "WordPress": "simple-icons:wordpress"
       }
     }
   ],
@@ -189,7 +176,7 @@
     {
       "name": "Bootstrap",
       "icon": "simple-icons:bootstrap",
-      "level": "Intermediate",
+      "level": "Beginner",
       "keywords": [
         "Web Development",
         "Frontend",
@@ -211,13 +198,13 @@
     {
       "name": "Confluence",
       "icon": "simple-icons:confluence",
-      "level": "Intermediate",
+      "level": "Beginner",
       "keywords": ["Documentation", "Collaboration", "Knowledge Management"]
     },
     {
       "name": "GitHub Copilot",
       "icon": "simple-icons:githubcopilot",
-      "level": "Intermediate",
+      "level": "Beginner",
       "keywords": [
         "AI assistant development",
         "Developer tooling",
@@ -241,12 +228,6 @@
       "icon": "simple-icons:express",
       "level": "Intermediate",
       "keywords": ["Web Development", "Backend", "JavaScript", "Server"]
-    },
-    {
-      "name": "Figma",
-      "icon": "simple-icons:figma",
-      "level": "Beginner",
-      "keywords": ["Prototyping", "Web Development", "Frontend"]
     },
     {
       "name": "GCP",
@@ -305,7 +286,7 @@
     {
       "name": "MongoDB",
       "icon": "simple-icons:mongodb",
-      "level": "Intermediate",
+      "level": "Beginner",
       "keywords": ["Databases", "Data Storage", "Backend"]
     },
     {
@@ -317,7 +298,7 @@
     {
       "name": "PostgreSQL",
       "icon": "simple-icons:postgresql",
-      "level": "Beginner",
+      "level": "Intermediate",
       "keywords": ["Backend", "Databases", "SQL", "Relational Database"]
     },
     {
@@ -344,13 +325,13 @@
       ]
     },
     {
-      "name": "Typescript",
+      "name": "TypeScript",
       "icon": "simple-icons:typescript",
-      "level": "Beginner",
+      "level": "Intermediate",
       "keywords": ["Web Development", "Frontend", "Backend"]
     },
     {
-      "name": "Wordpress",
+      "name": "WordPress",
       "icon": "simple-icons:wordpress",
       "level": "Intermediate",
       "keywords": ["CMS", "Web Development", "Content Management"]
@@ -378,7 +359,7 @@
   {
     "name": "FitProgressr",
     "isActive": true,
-    "description": "️ Full-stack MERN fitness tracker with workout logging, weekly streaks, custom goals, XP, and unlockable achievement badges.",
+    "description": "A full-stack MERN fitness tracker for logging workouts, building weekly streaks, setting goals, and earning XP and achievement badges.",
     "caseStudy": {
       "usage": "🎯 Log workouts, set weekly day or minute goals, and earn XP and unlock achievement badges as you reach milestones.",
       "tradeoffs": [
@@ -416,7 +397,7 @@
       "MongoDB": "simple-icons:mongodb",
       "MUI": "simple-icons:mui",
       "React": "simple-icons:react",
-      "Typescript": "simple-icons:typescript"
+      "TypeScript": "simple-icons:typescript"
     },
     "github": "https://github.com/narainkarthikv/fitprogressr",
     "url": "https://fitprogressr.netlify.app/"
@@ -424,7 +405,7 @@
   {
     "name": "Ownlyst",
     "isActive": true,
-    "description": " Privacy-first, 100% browser-local note-taking app with zero server uploads, customizable multi-view workspaces, and one-click JSON/CSV backups.",
+    "description": "A private, browser-only notes workspace with Grid, Kanban, Table, and Roadmap views plus one-click JSON and CSV backups.",
     "caseStudy": {
       "usage": "📝 Write in a private browser vault, choose a workspace view, personalize it, and export a backup whenever needed.",
       "tradeoffs": [
@@ -471,7 +452,7 @@
   {
     "name": "Nmoji",
     "isActive": true,
-    "description": " Fast, local-first emoji search and picker built with Astro and React, featuring virtual scrolling, context-aware suggestions, and a clean one-click clipboard flow.",
+    "description": "Fast, local-first emoji search and picker with contextual suggestions, virtual scrolling, and one-click copy—without remote lookups.",
     "caseStudy": {
       "usage": "⌨️ Search emoji by name, category, or tags; explore related picks and copy in one click.",
       "tradeoffs": [
@@ -518,7 +499,7 @@
   {
     "name": "Contribution Cards",
     "isActive": true,
-    "description": " Open-source contributor showcase with live Community Pulse metrics, impact ranking, smart GitHub API caching, and share-ready profile cards.",
+    "description": "An open-source contributor showcase with live community metrics, impact rankings, cached GitHub data, and shareable profile cards.",
     "caseStudy": {
       "usage": "👥 Browse builders across repositories, check community metrics, filter and rank contributors, then share a curated card.",
       "tradeoffs": [
@@ -565,7 +546,7 @@
   {
     "name": "Markdown Shop",
     "isActive": true,
-    "description": " All-in-one GitHub README toolkit combining a live Markdown workspace, ready-to-use templates, profile visual components, and guided writing prompts.",
+    "description": "A GitHub README toolkit with live Markdown editing, ready-to-use templates, profile visuals, badges, and guided writing prompts.",
     "caseStudy": {
       "usage": "📝 Start from a README template, profile component, or writing prompt; edit with live preview and copy the Markdown.",
       "tradeoffs": [
@@ -602,7 +583,7 @@
       "Git": "mdi:git",
       "GitHub Actions": "simple-icons:githubactions",
       "React": "simple-icons:react",
-      "Javascript": "simple-icons:javascript",
+      "JavaScript": "simple-icons:javascript",
       "MUI": "simple-icons:mui"
     },
     "github": "https://github.com/narainkarthikv/markdown-shop",

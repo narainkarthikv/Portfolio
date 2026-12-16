@@ -3,7 +3,6 @@ import Section from '../Section.astro'
 import { skills } from '@cv'
 import { Icon } from 'astro-icon/components'
 
-// Sort skills alphabetically then group by level, with Beginner/Intermediate first
 type Skill = {
   name: string
   icon?: string
@@ -11,257 +10,82 @@ type Skill = {
   keywords?: string[]
 }
 
-const orderedLevels: string[] = ['Beginner', 'Intermediate']
 const sortedSkills = skills.slice().sort((a, b) => a.name.localeCompare(b.name)) as Skill[]
-const grouped = sortedSkills.reduce((acc, s) => {
-  const lvl = s.level || 'Other'
-  if (!acc[lvl]) acc[lvl] = []
-  acc[lvl].push(s)
+const grouped = sortedSkills.reduce((acc, skill) => {
+  const level = skill.level || 'Other'
+  if (!acc[level]) acc[level] = []
+  acc[level].push(skill)
   return acc
 }, {} as Record<string, Skill[]>)
-const levels: string[] = [
-  ...orderedLevels.filter((l) => Boolean(grouped[l])),
-  ...Object.keys(grouped).filter((l) => !orderedLevels.includes(l))
-]
+const levels = ['Beginner', 'Intermediate', ...Object.keys(grouped).filter((level) => !['Beginner', 'Intermediate'].includes(level))]
+  .filter((level, index, all) => Boolean(grouped[level]) && all.indexOf(level) === index)
 ---
 
 <Section className={Astro.props.className} title="Skills">
-  <!-- ========================= -->
-  <!-- Mobile / Tablet Skills (grouped, always expanded for better responsiveness) -->
-  <!-- ========================= -->
-  <div class="lg:hidden space-y-3">
+  <div class="space-y-8">
     {levels.map((level) => (
-      <div class="rounded-lg border border-skin-hue/10 bg-skin-fill/5 p-2">
-        <div class="px-3 py-2 text-sm font-semibold flex items-center justify-between">
-          <span>{level + '-level'} <span class="text-xs text-skin-muted">({grouped[level].length})</span></span>
+      <section aria-label={`${level}-level skills`}>
+        <div class="mb-4 flex items-center justify-between">
+          <h3 class="text-sm font-semibold text-skin-base">{level}-level</h3>
+          <span class="text-xs text-skin-base/75">{grouped[level].length} skills</span>
         </div>
 
-        <ul class="inline-flex flex-wrap gap-3 mt-2 print:mt-4 [&>li>svg]:text-skin-hue">
-          {grouped[level].map(({ name, icon, level: lvl }: Skill) => (
-            <li
-              class="
-                group relative flex items-center gap-1.5
-                rounded-lg border border-skin-hue/20
-                bg-skin-button-accent/20
-                backdrop-blur-md
-                px-3 py-2
-                text-xs text-skin-base font-medium
-                cursor-default
-                transform transition-all duration-300
-                hover:scale-110 hover:-translate-y-1
-                hover:bg-skin-button-accent/30
-                hover:border-skin-hue/35
-                hover:backdrop-blur-lg
-                ring-1 ring-inset ring-white/10 dark:ring-white/5
-                print:border-none print:bg-transparent print:p-0 print:text-zinc-800
-              "
-            >
-              {icon && (
-                <Icon
-                  name={icon}
-                  width={16}
-                  height={16}
-                  class="text-skin-hue"
-                  title={lvl}
-                />
-              )}
-              <span>{name}</span>
-
-              <span
-                class="
-                  pointer-events-none absolute inset-x-0 top-full mt-2
-                  text-[10px] text-skin-muted font-medium
-                  opacity-0 translate-y-1
-                  transition-all duration-200
-                  group-hover:opacity-100 group-hover:translate-y-0
-                "
+        <ul class="skills-grid flex flex-wrap gap-3 md:grid md:grid-cols-8 md:place-items-center md:gap-x-8 md:gap-y-12 xl:grid-cols-9">
+          {grouped[level].map(({ name, icon, level: proficiency, keywords }, index) => (
+            <li class="skill-item group relative">
+              <button
+                class:list={[
+                  'relative box-border flex min-h-10 items-center gap-2 rounded-lg border border-skin-hue/20 bg-skin-button-accent/15 px-3 py-2 text-xs font-medium text-skin-base transition-transform duration-200 hover:-translate-y-0.5 hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-skin-hue/70 focus-visible:ring-offset-2 focus-visible:ring-offset-skin-fill md:h-14 md:w-14 md:shrink-0 md:justify-center md:rounded-full md:border md:border-skin-hue/20 md:bg-skin-button-muted/90 md:p-0 md:text-skin-hue md:shadow-sm md:ring-1 md:ring-inset md:ring-skin-hue/15',
+                  { 'skill-float': index % 3 === 0 },
+                ]}
+                aria-label={`${name}, ${proficiency || 'Other'} level`}
               >
-                {lvl}
-              </span>
+                {icon && (
+                  <span class="flex h-5 w-5 shrink-0 items-center justify-center md:h-6 md:w-6">
+                    <Icon name={icon} class="block h-full w-full" aria-hidden="true" />
+                  </span>
+                )}
+                <span class="md:sr-only">{name}</span>
+                <span
+                  class:list={[
+                    'absolute -bottom-2 left-1/2 hidden h-1 -translate-x-1/2 rounded-full md:block',
+                    proficiency === 'Beginner' ? 'w-5 bg-skin-hue/50' : proficiency === 'Intermediate' ? 'w-8 bg-skin-hue/70' : 'w-12 bg-skin-hue',
+                  ]}
+                  aria-hidden="true"
+                />
+              </button>
+
+              <div
+                role="tooltip"
+                aria-hidden="true"
+                class="skill-tooltip pointer-events-none absolute bottom-full left-1/2 z-[9999] mb-4 hidden w-60 max-w-[calc(100vw-2rem)] -translate-x-1/2 translate-y-2 whitespace-normal break-words rounded-2xl bg-skin-button-muted/75 px-4 py-3 opacity-0 shadow-xl ring-1 ring-inset ring-white/20 backdrop-blur-2xl transition-[opacity,transform] duration-200 ease-out group-hover:translate-y-0 group-hover:scale-100 group-hover:opacity-100 md:block md:scale-95 dark:bg-skin-button-muted/65 dark:ring-white/15"
+              >
+                <div class="space-y-2">
+                  <div class="flex items-center gap-2 text-sm font-semibold text-skin-base">
+                    <span>{name}</span>
+                    <span class="text-skin-base/70">|</span>
+                    <span class="text-xs font-medium text-skin-base/75">{proficiency}</span>
+                  </div>
+                  {(keywords ?? []).length > 0 && (
+                    <div class="flex flex-wrap gap-1.5 pt-1">
+                      {(keywords ?? []).slice(0, 4).map((keyword) => (
+                        <span class="rounded-full bg-skin-button-accent/25 px-2.5 py-0.5 text-[10px] font-medium text-skin-base ring-1 ring-inset ring-black/10 dark:ring-white/15">
+                          {keyword}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+                </div>
+                <div class="skill-tooltip-arrow absolute top-full h-2.5 w-2.5 -translate-x-1/2 rotate-45 bg-skin-button-muted/75 ring-1 ring-white/20 dark:bg-skin-button-muted/65 dark:ring-white/15" />
+              </div>
             </li>
           ))}
         </ul>
-      </div>
+      </section>
     ))}
   </div>
 
-  <!-- ========================= -->
-  <!-- Desktop Skills Grid grouped by level (each level expandable) -->
-  <!-- ========================= -->
-  <div class="relative hidden lg:block">
-    <!-- Ambient glow -->
-    <div class="pointer-events-none absolute inset-0 -z-10">
-      <div
-        class="absolute left-1/2 top-28 h-[380px] w-[380px]
-               -translate-x-1/2 rounded-full
-               bg-skin-hue/10 blur-3xl">
-      </div>
-    </div>
-
-    <!-- Grouped skill sections -->
-    <div class="space-y-8">
-      {levels.map((level) => (
-        <section>
-          <div class="mb-4 flex items-center justify-between">
-            <h3 class="text-sm font-semibold text-skin-base">{level + '-level'}</h3>
-            <span class="text-xs text-skin-muted">{grouped[level].length} skills</span>
-          </div>
-
-          <div
-            class="
-              skills-grid
-              grid
-              grid-cols-8
-              xl:grid-cols-9
-              gap-x-8 gap-y-12
-              place-items-center
-            "
-          >
-            {grouped[level].map(({ name, icon, level: lvl, keywords }: Skill, index: number) => (
-              <div class="skill-item group relative flex items-center justify-center">
-                <button
-                  class={`
-                    relative flex items-center justify-center
-                    h-14 w-14
-                    rounded-full
-                    bg-skin-button-muted/65 dark:bg-skin-button-muted/55
-                    backdrop-blur-xl
-                    text-skin-hue
-
-                    transition-all duration-300 ease-out
-                    hover:-translate-y-0.5 hover:scale-[1.08]
-                    hover:bg-skin-button-muted/75 dark:hover:bg-skin-button-muted/65
-                    hover:backdrop-blur-2xl
-
-                    focus-visible:outline-none
-                    focus-visible:ring-2 focus-visible:ring-skin-hue/70
-                    focus-visible:ring-offset-2
-                    focus-visible:ring-offset-skin-fill
-
-                    ring-1 ring-inset
-                    ring-white/15 dark:ring-white/10
-
-                    ${index % 3 === 0 ? 'skill-float' : ''}
-                  `}
-                  aria-label={`${name} skill`}
-                >
-                  {icon && (
-                    <Icon
-                      name={icon}
-                      class="h-6 w-6 text-skin-hue transition-transform duration-200 group-hover:scale-110"
-                      aria-hidden="true"
-                    />
-                  )}
-
-                  <span
-                    class={`
-                      absolute -bottom-2 left-1/2 h-1
-                      -translate-x-1/2 rounded-full
-                      ${
-                        lvl === 'Beginner'
-                          ? 'w-5 bg-skin-hue/50'
-                          : lvl === 'Intermediate'
-                          ? 'w-8 bg-skin-hue/70'
-                          : 'w-12 bg-skin-hue'
-                      }
-                    `}
-                    aria-hidden="true"
-                  />
-                </button>
-
-                <div
-                  role="tooltip"
-                  class="
-                    skill-tooltip
-                    pointer-events-none absolute bottom-full left-1/2 z-[9999] mb-4
-                    w-60 max-w-[calc(100vw-2rem)] -translate-x-1/2
-                    whitespace-normal break-words
-                    rounded-2xl
-                    bg-skin-button-muted/75 dark:bg-skin-button-muted/65
-                    backdrop-blur-2xl
-                    px-4 py-3 shadow-xl
-
-                    ring-1 ring-inset
-                    ring-white/20 dark:ring-white/15
-
-                    opacity-0 scale-95 translate-y-2
-                    transition-all duration-200 ease-out
-                    group-hover:opacity-100
-                    group-hover:scale-100
-                    group-hover:translate-y-0
-                  "
-                >
-                  <div class="space-y-2">
-                    <div class="flex items-center gap-2 text-sm font-semibold text-skin-base">
-                      <span>{name}</span>
-                      <span class="text-skin-muted">|</span>
-                      <span class="text-xs font-medium text-skin-muted">
-                        {lvl}
-                      </span>
-                    </div>
-
-                    {(keywords ?? []).length > 0 && (
-                      <div class="flex flex-wrap gap-1.5 pt-1">
-                        {(keywords ?? []).slice(0, 4).map((keyword: string) => (
-                          <span
-                            class="
-                              rounded-full px-2.5 py-0.5
-                              text-[10px] font-medium
-                              bg-skin-button-accent/25
-                              text-skin-base
-                              ring-1 ring-inset
-                              ring-black/10 dark:ring-white/15
-                            "
-                          >
-                            {keyword}
-                          </span>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-
-                  <div
-                    class="
-                      skill-tooltip-arrow
-                      absolute top-full h-2.5 w-2.5
-                      -translate-x-1/2 rotate-45
-                      bg-skin-button-muted/75 dark:bg-skin-button-muted/65
-                      ring-1 ring-white/20 dark:ring-white/15
-                    "
-                  />
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
-      ))}
-    </div>
-  </div>
-
   <style>
-    :global(body[data-theme="luffy"]:not(.dark) .skills-grid .skill-item button) {
-      background-color: rgba(var(--color-button-muted), 0.9);
-    }
-
-    :global(body[data-theme="luffy"]:not(.dark) .skills-grid .skill-item button:hover) {
-      background-color: rgba(var(--color-button-muted), 0.95);
-    }
-
-    :global(body[data-theme="luffy"]:not(.dark) .skills-grid .skill-item button .skill-tooltip),
-    :global(body[data-theme="luffy"]:not(.dark) .skills-grid .skill-item .skill-tooltip) {
-      color: rgb(var(--color-text-base));
-    }
-
-    /* Desktop float */
-    @keyframes float {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-3px); }
-    }
-
-    .skill-float {
-      animation: float 6s ease-in-out infinite;
-    }
-
     .skill-tooltip-arrow {
       left: 50%;
     }
@@ -270,7 +94,7 @@ const levels: string[] = [
     .skills-grid > .skill-item:nth-child(8n-6) .skill-tooltip {
       left: 0;
       right: auto;
-      transform: translateX(0);
+      --tw-translate-x: 0px;
     }
 
     .skills-grid > .skill-item:nth-child(8n-7) .skill-tooltip-arrow,
@@ -283,7 +107,7 @@ const levels: string[] = [
     .skills-grid > .skill-item:nth-child(8n-2) .skill-tooltip {
       left: auto;
       right: 0;
-      transform: translateX(0);
+      --tw-translate-x: 0px;
     }
 
     .skills-grid > .skill-item:nth-child(8n) .skill-tooltip-arrow,
@@ -299,7 +123,7 @@ const levels: string[] = [
       .skills-grid > .skill-item:nth-child(9n-7) .skill-tooltip {
         left: 0;
         right: auto;
-        transform: translateX(0);
+        --tw-translate-x: 0px;
       }
 
       .skills-grid > .skill-item:nth-child(9n-8) .skill-tooltip-arrow,
@@ -312,7 +136,7 @@ const levels: string[] = [
       .skills-grid > .skill-item:nth-child(9n-2) .skill-tooltip {
         left: auto;
         right: 0;
-        transform: translateX(0);
+        --tw-translate-x: 0px;
       }
 
       .skills-grid > .skill-item:nth-child(9n) .skill-tooltip-arrow,
@@ -321,17 +145,6 @@ const levels: string[] = [
         left: auto;
         right: 1.5rem;
         transform: translateX(50%) rotate(45deg);
-      }
-    }
-
-    @media print {
-      button {
-        border: none;
-        background: transparent;
-        padding: 0;
-      }
-      [role='tooltip'] {
-        display: none;
       }
     }
   </style>

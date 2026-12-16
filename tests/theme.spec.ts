@@ -11,7 +11,7 @@ test('theme controls update the document theme and hero content', async ({
   await page.locator('#themeSelect').selectOption('luffy');
 
   await expect(page.locator('body')).toHaveAttribute('data-theme', 'luffy');
-  await expect(page.locator('#heroName')).toHaveText('ナラインカルティク');
+  await expect(page.locator('#heroName')).toHaveText(/ナライン\s+カルティク/);
   await expect(page.locator('#profileImage')).toHaveAttribute(
     'src',
     /luffy-pfp\.webp/

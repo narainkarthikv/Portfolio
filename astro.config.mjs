@@ -4,11 +4,12 @@ import tailwind from '@astrojs/tailwind';
 import astroIcon from 'astro-icon';
 import mdx from '@astrojs/mdx';
 import playformCompress from '@playform/compress';
-import vercel from '@astrojs/vercel';
 import react from '@astrojs/react';
 
 // https://astro.build/config
 export default defineConfig({
+  build: { inlineStylesheets: 'always' },
+  output: 'static',
   integrations: [
     tailwind(),
     react(),
@@ -28,7 +29,6 @@ export default defineConfig({
       },
     }),
   ],
-  output: 'server',
-  adapter: vercel(),
+  outDir: 'dist',
   site: 'https://narainkarthikv.com',
 });
