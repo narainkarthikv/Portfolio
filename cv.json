@@ -67,8 +67,8 @@
     {
       "institution": "Bannari Amman Institute of Technology",
       "url": "https://www.bitsathy.ac.in/",
-      "area": "Bachelors - Electronics and Communication Engineering",
-      "studyType": "Bachelors",
+      "area": "Bachelor's - Electronics and Communication Engineering",
+      "studyType": "Bachelor's",
       "startDate": "2020-09-01",
       "endDate": "2024-05-01"
     }
@@ -102,7 +102,7 @@
       "url": "https://www.linkedin.com/company/connit-labs/",
       "startDate": "2025-10-01",
       "endDate": null,
-      "summary": "Build TypeScript, React, and PostgreSQL product features with Claude-assisted workflows, GCP delivery pipelines, and CRM automation.",
+      "summary": "Shipped full-stack application features with TypeScript, React, and PostgreSQL, accelerating delivery through Claude MCP workflows, GitHub Actions CI/CD pipelines on GCP, and CRM automation.",
       "responsibilities": [
         "Integrated Claude with Jira and Claude Design via MCP to sync specs to code, cutting handoff time by 20%.",
         "Built reliable GitHub Actions pipelines on GCP, cutting release time and build failures by 30%.",

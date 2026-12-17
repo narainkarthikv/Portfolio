@@ -15,7 +15,7 @@ test('resume content and requested skill levels render on the portfolio', async 
   await expect(page.getByRole('region', { name: 'Intermediate-level skills' }).locator('strong')).toHaveText('18');
   await expect(
     page.getByText(
-      'Build TypeScript, React, and PostgreSQL product features with Claude-assisted workflows, GCP delivery pipelines, and CRM automation.'
+      'Shipped full-stack application features with TypeScript, React, and PostgreSQL, accelerating delivery through Claude MCP workflows, GitHub Actions CI/CD pipelines on GCP, and CRM automation.'
     )
   ).toBeAttached();
   await expect(
