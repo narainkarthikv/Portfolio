@@ -5,6 +5,12 @@ All notable changes to this portfolio are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.5.1] - 2026-12-17
+
+### Fixed
+
+- Stabilized the `tests/experience-cursor.spec.ts` Chromium E2E test by centering the expand toggle with instant scrolling and moving the mouse directly instead of triggering Playwright's `scrollIntoView` race against smooth scrolling.
+
 ## [1.5.0] - 2026-12-17
 
 ### Added

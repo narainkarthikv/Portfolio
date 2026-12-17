@@ -6,8 +6,24 @@ test('experience expand toggle keeps the hover cursor aligned', async ({ page })
 
   const toggle = page.locator('.expand-button').first();
   const cursor = page.locator('body > .c-cursor');
-  await toggle.scrollIntoViewIfNeeded();
-  await toggle.hover();
+
+  const hoverToggle = async () => {
+    // Scroll with behavior: 'instant' and move the mouse directly so Playwright's
+    // actionability scrollIntoView doesn't race main.ts's smooth scroll and pull
+    // the button out from under the pointer mid-assertion.
+    await toggle.evaluate((el) => {
+      const rect = el.getBoundingClientRect();
+      window.scrollTo({
+        top: Math.max(0, window.scrollY + rect.top - window.innerHeight / 2 + rect.height / 2),
+        behavior: 'instant' as ScrollBehavior,
+      });
+    });
+    const box = await toggle.boundingBox();
+    expect(box).not.toBeNull();
+    await page.mouse.move(box!.x + box!.width / 2, box!.y + box!.height / 2);
+  };
+
+  await hoverToggle();
   await expect(cursor).toHaveClass(/c-cursor-lift_active/);
 
   const isCursorAligned = () => page.evaluate(() => {
@@ -28,7 +44,7 @@ test('experience expand toggle keeps the hover cursor aligned', async ({ page })
   await expect(toggle).toHaveText('Show less');
   await expect(cursor).not.toHaveClass(/c-cursor-lift_active/);
 
-  await toggle.hover();
+  await hoverToggle();
   await expect(cursor).toHaveClass(/c-cursor-lift_active/);
   await expectCursorToWrapToggle();
 
@@ -36,7 +52,7 @@ test('experience expand toggle keeps the hover cursor aligned', async ({ page })
   await expect(toggle).toHaveText('Show more');
   await expect(cursor).not.toHaveClass(/c-cursor-lift_active/);
 
-  await toggle.hover();
+  await hoverToggle();
   await expect(cursor).toHaveClass(/c-cursor-lift_active/);
   await expectCursorToWrapToggle();
 });
