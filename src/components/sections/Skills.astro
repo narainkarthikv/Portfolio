@@ -27,21 +27,24 @@ const levels = ['Beginner', 'Intermediate', ...Object.keys(grouped).filter((leve
       <section aria-label={`${level}-level skills`}>
         <div class="mb-4 flex items-center justify-between">
           <h3 class="text-sm font-semibold text-skin-base">{level}-level</h3>
-          <span class="text-xs text-skin-base/75">{grouped[level].length} skills</span>
+          <span class="inline-flex items-baseline gap-1 text-skin-base/75">
+            <strong class="text-base font-semibold tabular-nums text-skin-base">{grouped[level].length}</strong>
+            <span class="text-xs">skills</span>
+          </span>
         </div>
 
-        <ul class="skills-grid flex flex-wrap gap-3 md:grid md:grid-cols-8 md:place-items-center md:gap-x-8 md:gap-y-12 xl:grid-cols-9">
+        <ul class="skills-grid flex flex-wrap gap-3">
           {grouped[level].map(({ name, icon, level: proficiency, keywords }, index) => (
             <li class="skill-item group relative">
               <button
                 class:list={[
-                  'relative box-border flex min-h-10 items-center gap-2 rounded-lg border border-skin-hue/20 bg-skin-button-accent/15 px-3 py-2 text-xs font-medium text-skin-base transition-transform duration-200 hover:-translate-y-0.5 hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-skin-hue/70 focus-visible:ring-offset-2 focus-visible:ring-offset-skin-fill md:h-14 md:w-14 md:shrink-0 md:justify-center md:rounded-full md:border md:border-skin-hue/20 md:bg-skin-button-muted/90 md:p-0 md:text-skin-hue md:shadow-sm md:ring-1 md:ring-inset md:ring-skin-hue/15',
+                  'relative box-border flex min-h-10 cursor-default items-center gap-2 rounded-lg border border-skin-hue/20 bg-skin-button-accent/15 px-3 py-2 text-xs font-medium text-skin-base transition-transform duration-200 hover:z-20 hover:-translate-y-0.5 hover:scale-[1.02] focus-visible:z-20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-skin-hue/70 focus-visible:ring-offset-2 focus-visible:ring-offset-skin-fill md:shrink-0 md:justify-center md:rounded-full md:border md:border-skin-hue/20 md:bg-skin-button-muted/90 md:p-0 md:text-skin-hue md:shadow-sm md:ring-1 md:ring-inset md:ring-skin-hue/15',
                   { 'skill-float': index % 3 === 0 },
                 ]}
                 aria-label={`${name}, ${proficiency || 'Other'} level`}
               >
                 {icon && (
-                  <span class="flex h-5 w-5 shrink-0 items-center justify-center md:h-6 md:w-6">
+                  <span class="skill-icon flex h-5 w-5 shrink-0 items-center justify-center">
                     <Icon name={icon} class="block h-full w-full" aria-hidden="true" />
                   </span>
                 )}
@@ -49,7 +52,7 @@ const levels = ['Beginner', 'Intermediate', ...Object.keys(grouped).filter((leve
                 <span
                   class:list={[
                     'absolute -bottom-2 left-1/2 hidden h-1 -translate-x-1/2 rounded-full md:block',
-                    proficiency === 'Beginner' ? 'w-5 bg-skin-hue/50' : proficiency === 'Intermediate' ? 'w-8 bg-skin-hue/70' : 'w-12 bg-skin-hue',
+                    proficiency === 'Beginner' ? 'w-[40%] bg-skin-hue/50' : proficiency === 'Intermediate' ? 'w-[64%] bg-skin-hue/70' : 'w-[80%] bg-skin-hue',
                   ]}
                   aria-hidden="true"
                 />
@@ -58,7 +61,7 @@ const levels = ['Beginner', 'Intermediate', ...Object.keys(grouped).filter((leve
               <div
                 role="tooltip"
                 aria-hidden="true"
-                class="skill-tooltip pointer-events-none absolute bottom-full left-1/2 z-[9999] mb-4 hidden w-60 max-w-[calc(100vw-2rem)] -translate-x-1/2 translate-y-2 whitespace-normal break-words rounded-2xl bg-skin-button-muted/75 px-4 py-3 opacity-0 shadow-xl ring-1 ring-inset ring-white/20 backdrop-blur-2xl transition-[opacity,transform] duration-200 ease-out group-hover:translate-y-0 group-hover:scale-100 group-hover:opacity-100 md:block md:scale-95 dark:bg-skin-button-muted/65 dark:ring-white/15"
+                class="skill-tooltip pointer-events-none fixed left-0 top-0 z-[9999] hidden w-60 max-w-[calc(100vw-2rem)] translate-y-2 whitespace-normal break-words rounded-2xl bg-skin-button-muted/75 px-4 py-3 opacity-0 shadow-xl ring-1 ring-inset ring-white/20 backdrop-blur-2xl transition-[opacity,transform] duration-200 ease-out group-hover:translate-y-0 group-hover:scale-100 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:scale-100 group-focus-within:opacity-100 md:block md:scale-95 dark:bg-skin-button-muted/65 dark:ring-white/15"
               >
                 <div class="space-y-2">
                   <div class="flex items-center gap-2 text-sm font-semibold text-skin-base">
@@ -76,7 +79,7 @@ const levels = ['Beginner', 'Intermediate', ...Object.keys(grouped).filter((leve
                     </div>
                   )}
                 </div>
-                <div class="skill-tooltip-arrow absolute top-full h-2.5 w-2.5 -translate-x-1/2 rotate-45 bg-skin-button-muted/75 ring-1 ring-white/20 dark:bg-skin-button-muted/65 dark:ring-white/15" />
+                <div class="skill-tooltip-arrow absolute top-full h-2.5 w-2.5 -translate-x-1/2 rounded-full bg-skin-button-muted/75 ring-1 ring-white/20 dark:bg-skin-button-muted/65 dark:ring-white/15" />
               </div>
             </li>
           ))}
@@ -88,64 +91,128 @@ const levels = ['Beginner', 'Intermediate', ...Object.keys(grouped).filter((leve
   <style>
     .skill-tooltip-arrow {
       left: 50%;
+      top: calc(100% - 5px);
     }
 
-    .skills-grid > .skill-item:nth-child(8n-7) .skill-tooltip,
-    .skills-grid > .skill-item:nth-child(8n-6) .skill-tooltip {
-      left: 0;
-      right: auto;
-      --tw-translate-x: 0px;
+    .skill-tooltip[data-placement='bottom'] .skill-tooltip-arrow {
+      top: -5px;
     }
 
-    .skills-grid > .skill-item:nth-child(8n-7) .skill-tooltip-arrow,
-    .skills-grid > .skill-item:nth-child(8n-6) .skill-tooltip-arrow {
-      left: 1.5rem;
-    }
+    @media (min-width: 768px) {
+      .skills-grid {
+        /* Matches index.astro's md:col-span-2 track width ((100vw - 128px - 240px) / 3 + 48px)
+           so 8 circles span 100% edge-to-edge while keeping ~22.5% merged overlap.
+           Avoids container-type so the position:fixed tooltip stays viewport-anchored. */
+        --skill-col-width: calc((100vw - 224px) / 3);
+        --skill-size: calc(var(--skill-col-width) * 0.15564);
+        --skill-icon-size: clamp(1rem, calc(var(--skill-size) * 0.52), 1.625rem);
+        display: grid;
+        box-sizing: border-box;
+        width: 100%;
+        grid-template-columns: repeat(7, minmax(0, 1fr)) var(--skill-size);
+        column-gap: 0;
+        row-gap: 3rem;
+      }
 
-    .skills-grid > .skill-item:nth-child(8n) .skill-tooltip,
-    .skills-grid > .skill-item:nth-child(8n-1) .skill-tooltip,
-    .skills-grid > .skill-item:nth-child(8n-2) .skill-tooltip {
-      left: auto;
-      right: 0;
-      --tw-translate-x: 0px;
-    }
+      .skills-grid .skill-item > button {
+        width: var(--skill-size);
+        height: var(--skill-size);
+        min-height: 0;
+      }
 
-    .skills-grid > .skill-item:nth-child(8n) .skill-tooltip-arrow,
-    .skills-grid > .skill-item:nth-child(8n-1) .skill-tooltip-arrow,
-    .skills-grid > .skill-item:nth-child(8n-2) .skill-tooltip-arrow {
-      left: auto;
-      right: 1.5rem;
-      transform: translateX(50%) rotate(45deg);
+      .skills-grid .skill-icon {
+        width: var(--skill-icon-size);
+        height: var(--skill-icon-size);
+      }
     }
 
     @media (min-width: 1280px) {
-      .skills-grid > .skill-item:nth-child(9n-8) .skill-tooltip,
-      .skills-grid > .skill-item:nth-child(9n-7) .skill-tooltip {
-        left: 0;
-        right: auto;
-        --tw-translate-x: 0px;
-      }
-
-      .skills-grid > .skill-item:nth-child(9n-8) .skill-tooltip-arrow,
-      .skills-grid > .skill-item:nth-child(9n-7) .skill-tooltip-arrow {
-        left: 1.5rem;
-      }
-
-      .skills-grid > .skill-item:nth-child(9n) .skill-tooltip,
-      .skills-grid > .skill-item:nth-child(9n-1) .skill-tooltip,
-      .skills-grid > .skill-item:nth-child(9n-2) .skill-tooltip {
-        left: auto;
-        right: 0;
-        --tw-translate-x: 0px;
-      }
-
-      .skills-grid > .skill-item:nth-child(9n) .skill-tooltip-arrow,
-      .skills-grid > .skill-item:nth-child(9n-1) .skill-tooltip-arrow,
-      .skills-grid > .skill-item:nth-child(9n-2) .skill-tooltip-arrow {
-        left: auto;
-        right: 1.5rem;
-        transform: translateX(50%) rotate(45deg);
+      .skills-grid {
+        /* Matches index.astro's max-w-7xl left column (320px). */
+        --skill-size: 3.125rem;
       }
     }
   </style>
 </Section>
+
+<script>
+  let activeSkillItem: HTMLElement | null = null;
+
+  const positionSkillTooltip = (item: HTMLElement) => {
+    const button = item.querySelector('button');
+    const tooltip = item.querySelector<HTMLElement>('.skill-tooltip');
+    const arrow = item.querySelector<HTMLElement>('.skill-tooltip-arrow');
+    if (!button || !tooltip || window.innerWidth < 768) return;
+
+    const buttonRect = button.getBoundingClientRect();
+    const width = tooltip.offsetWidth;
+    const height = tooltip.offsetHeight;
+    const margin = 16;
+    const maxLeft = Math.max(margin, window.innerWidth - width - margin);
+    const left = Math.max(
+      margin,
+      Math.min(buttonRect.left + (buttonRect.width - width) / 2, maxLeft),
+    );
+    const spaceAbove = buttonRect.top - margin;
+    const spaceBelow = window.innerHeight - buttonRect.bottom - margin;
+    const placeBelow = spaceAbove < height + margin && spaceBelow >= spaceAbove;
+    const rawTop = placeBelow
+      ? buttonRect.bottom + margin
+      : buttonRect.top - height - margin;
+    const maxTop = Math.max(margin, window.innerHeight - height - margin);
+    const top = Math.max(margin, Math.min(rawTop, maxTop));
+
+    tooltip.dataset.placement = placeBelow ? 'bottom' : 'top';
+    tooltip.style.left = `${left}px`;
+    tooltip.style.top = `${top}px`;
+
+    if (arrow) {
+      const arrowOffset = buttonRect.left + buttonRect.width / 2 - left;
+      const clampedArrow = Math.max(18, Math.min(Math.max(18, width - 18), arrowOffset));
+      arrow.style.left = `${clampedArrow}px`;
+    }
+  };
+
+  document.addEventListener('pointerover', (event) => {
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+    const item = target.closest<HTMLElement>('.skill-item');
+    if (!item || item.contains(event.relatedTarget as Node | null)) return;
+    activeSkillItem = item;
+    positionSkillTooltip(item);
+  });
+
+  document.addEventListener('pointerout', (event) => {
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+    const item = target.closest<HTMLElement>('.skill-item');
+    if (!item || item !== activeSkillItem) return;
+    if (item.contains(event.relatedTarget as Node | null)) return;
+    if (!item.contains(document.activeElement)) activeSkillItem = null;
+  });
+
+  document.addEventListener('focusin', (event) => {
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+    const item = target.closest<HTMLElement>('.skill-item');
+    if (!item) return;
+    activeSkillItem = item;
+    positionSkillTooltip(item);
+  });
+
+  document.addEventListener('focusout', (event) => {
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+    const item = target.closest<HTMLElement>('.skill-item');
+    if (!item || item !== activeSkillItem) return;
+    if (item.contains(event.relatedTarget as Node | null)) return;
+    if (!item.matches(':hover')) activeSkillItem = null;
+  });
+
+  const syncActiveTooltip = () => {
+    if (activeSkillItem) positionSkillTooltip(activeSkillItem);
+  };
+
+  window.addEventListener('scroll', syncActiveTooltip, { capture: true, passive: true });
+  window.addEventListener('resize', syncActiveTooltip, { passive: true });
+</script>

@@ -5,6 +5,33 @@ All notable changes to this portfolio are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.5.0] - 2026-12-17
+
+### Added
+
+- Added `engines.node: "24.x"` and the `build:vercel` script (`astro check` and `astro build` with `astro.config.vercel.mjs`) in `package.json`.
+- Added responsive `128w` and `256w` WebP variants for both default and Luffy profile images (`srcset` and `sizes`).
+- Added a pulsing status indicator on the current experience role (with reduced-motion support).
+- Added Chromium Playwright specs for the custom cursor (`tests/cursor.spec.ts`), experience toggle cursor alignment (`tests/experience-cursor.spec.ts`), and Skills layout/tooltip behavior (`tests/skills.spec.ts`); expanded `tests/theme.spec.ts` to assert computed light and dark theme colors and dark project card backs.
+
+### Changed
+
+- Standardized builds and CI on Node 24 and npm: updated `package-lock.json`, removed `pnpm-lock.yaml`, updated `vercel.json` to run `npm ci --include=dev` and `npm run build:vercel`, and aligned `netlify.toml` and `.github/workflows/ci.yml` to Node 24.
+- Removed unused integrations and dependencies (`@astrojs/react`, `@astrojs/mdx`, `@astrojs/markdown-remark`, `@tailwindcss/typography`, `daisyui`, `framer-motion`, `tailwind-scrollbar`) from `package.json`, `astro.config.mjs`, and `tailwind.config.mjs`.
+- Tightened Content Security Policy `frame-ancestors` from `'self'` to `'none'` in `vercel.json` and `netlify.toml`.
+- Updated the Skills section on tablet and desktop to an overlapping 8-column grid that fills the container width edge-to-edge (~22.5–22.9% overlap) with proportional proficiency bars, while keeping mobile pills unchanged.
+- Styled keyboard command palette items in `KeyboardManager.astro` to match the Certifications card hover/active effect (bordered rows, hue-tinted icon tiles, and sliding bottom accent bar) and removed overflowing `data-ccursor` outline targets from palette rows.
+- Updated `Education.astro` card styling/hover, `Experience.astro` date formatting (2-digit years and `"Now"`), `Blog.astro` date contrast, `LuffyFAB.astro` animation playback gating outside the Luffy theme, `cv.json` project copy, and regenerated `public/narainkarthik-cv.pdf`.
+- Lazy-loaded `contextCursor` on desktop fine-pointer devices, moved to delegated hover tracking with `ResizeObserver` alignment, initialized on `DOMContentLoaded`, and refreshed light/dark cursor styling.
+
+### Fixed
+
+- Flattened nested `[data-theme]` selectors in `src/globals.css` so light and dark theme variables (including dark Blue and light Green/Orange/Luffy palettes) are preserved in production builds.
+- Fixed scoped `.dark .project-card-back` styling in `Projects.astro` using `:global(.dark)` and flattened the nested `@media (prefers-color-scheme: dark)` block in `KeyboardManager.astro`.
+- Moved `html.custom-cursor-ready` cursor hiding into `<style is:global>` in `Layout.astro` so production builds hide the native cursor alongside `.c-cursor` instead of rendering both.
+- Fixed Skills icon buttons stretching into ovals (`md:min-h-0`), tooltip width shrinking on repeat hover (`offsetWidth`/`offsetHeight`), scroll/resize drift, edge-clamped connector dot alignment, top-edge flip-below placement, and keyboard focus visibility; retained `cursor-default` for native arrow behavior.
+- Fixed repeated project card flips by reusing the mounted case-study back face, delegated carousel prev/next click handling, and queued rapid theme-switch clicks so transitions resolve cleanly to the latest requested state.
+
 ## [1.4.0] - 2026-12-17
 
 ### Added

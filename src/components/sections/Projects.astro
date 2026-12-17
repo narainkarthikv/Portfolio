@@ -29,7 +29,7 @@ function getStackSegments(stack: Record<string, string | undefined> | undefined)
 <Section className={Astro.props.className}>
   <div class="projects-coverflow print:flex print:flex-col">
     <div class="flex items-center justify-between">
-      <h2 data-ccursor="lift" class="relative flex w-max items-center gap-3 pb-4 text-3xl print:gap-1 print:pb-0 print:text-xl sm:hover:text-skin-hue">
+      <h2 class="relative flex w-max items-center gap-3 pb-4 text-3xl print:gap-1 print:pb-0 print:text-xl">
         Projects
       </h2>
       <div class="inline-flex items-center gap-2 pb-4">
@@ -37,19 +37,19 @@ function getStackSegments(stack: Record<string, string | undefined> | undefined)
           type="button"
           data-projects-prev
           data-ccursor="lift"
-          class="inline-flex items-center justify-center size-10 rounded-full bg-skin-button-muted/60 ring-1 ring-white/20 dark:ring-white/10 hover:ring-2 hover:ring-skin-hue/60 transition"
+          class="relative z-20 inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-skin-button-muted/60 text-skin-base ring-1 ring-white/20 transition hover:ring-2 hover:ring-skin-hue/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-skin-hue focus-visible:ring-offset-2 focus-visible:ring-offset-skin-fill dark:ring-white/10"
           aria-label="View previous project"
         >
-          <Icon name="mdi:arrow-left" class="size-5" />
+          <Icon name="mdi:arrow-left" class="pointer-events-none size-5" aria-hidden="true" />
         </button>
         <button
           type="button"
           data-projects-next
           data-ccursor="lift"
-          class="inline-flex items-center justify-center size-10 rounded-full bg-skin-button-muted/60 ring-1 ring-white/20 dark:ring-white/10 hover:ring-2 hover:ring-skin-hue/60 transition"
+          class="relative z-20 inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-skin-button-muted/60 text-skin-base ring-1 ring-white/20 transition hover:ring-2 hover:ring-skin-hue/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-skin-hue focus-visible:ring-offset-2 focus-visible:ring-offset-skin-fill dark:ring-white/10"
           aria-label="View next project"
         >
-          <Icon name="mdi:arrow-right" class="size-5" />
+          <Icon name="mdi:arrow-right" class="pointer-events-none size-5" aria-hidden="true" />
         </button>
       </div>
     </div>
@@ -83,7 +83,7 @@ function getStackSegments(stack: Record<string, string | undefined> | undefined)
                     <div class="project-card-header">
                       <div class="project-card-title">
                         <span class="project-icon">
-                          <Icon data-ccursor="lift" name="mdi:folder-outline" class="size-4" />
+                          <Icon name="mdi:folder-outline" class="size-4" />
                         </span>
                         {isActive ? (
                           <a
@@ -131,12 +131,12 @@ function getStackSegments(stack: Record<string, string | undefined> | undefined)
                       </div>
                     </div>
 
-                    <p data-ccursor="noPadding" class='relative z-10 py-3 text-sm leading-relaxed text-pretty text-skin-base'>
+                    <p class='relative z-10 py-3 text-sm leading-relaxed text-pretty text-skin-base'>
                       {description}
                     </p>
                     <ul class='z-10 mt-1 text-sm'>
                       {highlights.map((highlight) => {
-                        return <li data-ccursor class="w-full sm:w-max">{highlight}</li>;
+                        return <li class="w-full sm:w-max">{highlight}</li>;
                       })}
                     </ul>
 
@@ -176,7 +176,7 @@ function getStackSegments(stack: Record<string, string | undefined> | undefined)
                       <div class="project-card-header">
                         <div class="project-card-title">
                           <span class="project-icon">
-                            <Icon data-ccursor="lift" name="mdi:folder-outline" class="size-4" />
+                            <Icon name="mdi:folder-outline" class="size-4" />
                           </span>
                           <span class="text-lg font-semibold">{name} Case Study</span>
                         </div>
@@ -189,7 +189,9 @@ function getStackSegments(stack: Record<string, string | undefined> | undefined)
     data-ccursor="lift"
     aria-label={`View previous ${name} case study tab`}
   >
-    <Icon name="mdi:chevron-left" class="size-3.5" />
+    <svg aria-hidden="true" viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m15 18-6-6 6-6" />
+    </svg>
   </button>
 
   <div
@@ -217,7 +219,9 @@ function getStackSegments(stack: Record<string, string | undefined> | undefined)
     data-ccursor="lift"
     aria-label={`View next ${name} case study tab`}
   >
-    <Icon name="mdi:chevron-right" class="size-3.5" />
+    <svg aria-hidden="true" viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m9 18 6-6-6-6" />
+    </svg>
   </button>
 
 </div>
@@ -387,7 +391,7 @@ function getStackSegments(stack: Record<string, string | undefined> | undefined)
     z-index: 1;
   }
 
-  .dark .project-card-back {
+  :global(.dark) .project-card-back {
     background: rgba(10, 14, 24, 0.45);
     border-color: rgba(255, 255, 255, 0.08);
   }
@@ -531,6 +535,8 @@ function getStackSegments(stack: Record<string, string | undefined> | undefined)
   }
 
   .project-case-tab-arrow {
+    position: relative;
+    z-index: 2;
     display: inline-flex;
     width: 32px;
     height: 32px;
@@ -540,6 +546,7 @@ function getStackSegments(stack: Record<string, string | undefined> | undefined)
     border: 0;
     border-radius: 9999px;
     color: rgb(var(--color-text-base));
+    opacity: 1;
     background: rgba(var(--color-button-muted), 0.72);
     border: 1px solid rgba(var(--color-text-base), 0.12);
     cursor: pointer;

@@ -359,7 +359,7 @@
   {
     "name": "FitProgressr",
     "isActive": true,
-    "description": "A full-stack MERN fitness tracker for logging workouts, building weekly streaks, setting goals, and earning XP and achievement badges.",
+    "description": "A MERN fitness tracker for logging workouts, setting weekly goals, tracking streaks, and earning experience points and achievement badges.",
     "caseStudy": {
       "usage": "🎯 Log workouts, set weekly day or minute goals, and earn XP and unlock achievement badges as you reach milestones.",
       "tradeoffs": [
@@ -405,7 +405,7 @@
   {
     "name": "Ownlyst",
     "isActive": true,
-    "description": "A private, browser-only notes workspace with Grid, Kanban, Table, and Roadmap views plus one-click JSON and CSV backups.",
+    "description": "A private notes workspace that runs in your browser, with Grid, Kanban, Table, and Roadmap views plus easy JSON or CSV backups.",
     "caseStudy": {
       "usage": "📝 Write in a private browser vault, choose a workspace view, personalize it, and export a backup whenever needed.",
       "tradeoffs": [
@@ -452,7 +452,7 @@
   {
     "name": "Nmoji",
     "isActive": true,
-    "description": "Fast, local-first emoji search and picker with contextual suggestions, virtual scrolling, and one-click copy—without remote lookups.",
+    "description": "A fast emoji search and picker that runs locally, suggests related emojis, scrolls smoothly through large collections, and copies selections with one click.",
     "caseStudy": {
       "usage": "⌨️ Search emoji by name, category, or tags; explore related picks and copy in one click.",
       "tradeoffs": [
@@ -499,7 +499,7 @@
   {
     "name": "Contribution Cards",
     "isActive": true,
-    "description": "An open-source contributor showcase with live community metrics, impact rankings, cached GitHub data, and shareable profile cards.",
+    "description": "A showcase for open source contributors with live community metrics, impact rankings, cached GitHub data, and profile cards people can share.",
     "caseStudy": {
       "usage": "👥 Browse builders across repositories, check community metrics, filter and rank contributors, then share a curated card.",
       "tradeoffs": [
@@ -546,7 +546,7 @@
   {
     "name": "Markdown Shop",
     "isActive": true,
-    "description": "A GitHub README toolkit with live Markdown editing, ready-to-use templates, profile visuals, badges, and guided writing prompts.",
+    "description": "A toolkit for GitHub READMEs with live editing, practical templates, profile visuals, badges, and guided writing prompts.",
     "caseStudy": {
       "usage": "📝 Start from a README template, profile component, or writing prompt; edit with live preview and copy the Markdown.",
       "tradeoffs": [

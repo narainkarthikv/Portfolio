@@ -52,7 +52,7 @@ const { className } = Astro.props;
                 {post.title}
               </a>
             </h3>
-            <time class="shrink-0 whitespace-nowrap text-[10px] text-skin-muted transition-opacity duration-200 group-hover:opacity-100 opacity-90">
+            <time class="shrink-0 whitespace-nowrap text-[10px] text-skin-base transition-opacity duration-200 group-hover:opacity-100 opacity-90">
               {post.pubDate
                 ? new Date(post.pubDate).toLocaleDateString("en-US", {
                     month: "short",

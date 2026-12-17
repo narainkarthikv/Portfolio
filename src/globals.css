@@ -16,93 +16,93 @@
     --color-nvim-button: 95, 175, 215;
     --color-nvim-blue: 35, 95, 135;
     --color-nvim-green: 0, 150, 0;
+  }
 
-    [data-theme='blue'] {
-      --color-text-base: 15, 23, 42;
-      --color-text-muted: 100, 116, 139;
-      --color-text-inverted: 240, 240, 240;
-      --color-fill: 203, 213, 225;
-      --muted: 148, 163, 184;
-      --color: 59, 130, 246;
-      --color-button-accent: 59, 130, 246;
-      --color-button-accent-hover: 0, 185, 255;
-      --color-button-muted: 226, 232, 240;
-      --color-nvim-blue: 95, 175, 215;
-      --color-nvim-green: 0, 150, 0;
-    }
+  [data-theme='blue'] {
+    --color-text-base: 15, 23, 42;
+    --color-text-muted: 100, 116, 139;
+    --color-text-inverted: 240, 240, 240;
+    --color-fill: 203, 213, 225;
+    --muted: 148, 163, 184;
+    --color: 59, 130, 246;
+    --color-button-accent: 59, 130, 246;
+    --color-button-accent-hover: 0, 185, 255;
+    --color-button-muted: 226, 232, 240;
+    --color-nvim-blue: 95, 175, 215;
+    --color-nvim-green: 0, 150, 0;
+  }
 
-    [data-theme='red'] {
-      --color-text-base: 28, 25, 23;
-      --color-text-muted: 100, 100, 100;
-      --color-text-inverted: 245, 245, 245;
-      --color-fill: 231, 229, 228;
-      --muted: 220, 220, 220;
-      --color: 239, 68, 68;
-      --color-button-accent: 239, 68, 68;
-      --color-button-accent-hover: 220, 50, 70;
-      --color-button-muted: 245, 245, 245;
-      --color-nvim-blue: 35, 95, 135;
-      --color-nvim-green: 0, 150, 0;
-    }
+  [data-theme='red'] {
+    --color-text-base: 28, 25, 23;
+    --color-text-muted: 100, 100, 100;
+    --color-text-inverted: 245, 245, 245;
+    --color-fill: 231, 229, 228;
+    --muted: 220, 220, 220;
+    --color: 239, 68, 68;
+    --color-button-accent: 239, 68, 68;
+    --color-button-accent-hover: 220, 50, 70;
+    --color-button-muted: 245, 245, 245;
+    --color-nvim-blue: 35, 95, 135;
+    --color-nvim-green: 0, 150, 0;
+  }
 
-    [data-theme='green'] {
-      --color-text-base: 40, 40, 40;
-      --color-text-muted: 110, 110, 110;
-      --color-text-inverted: 230, 230, 230;
-      --color-fill: 236, 252, 203;
-      --muted: 189, 220, 147;
-      --color: 101, 163, 13;
-      --color-button-accent: 101, 163, 13;
-      --color-button-accent-hover: 120, 220, 120;
-      --color-button-muted: 211, 235, 173;
-      --color-nvim-blue: 95, 175, 215;
-      --color-nvim-green: 0, 150, 0;
-    }
+  [data-theme='green'] {
+    --color-text-base: 40, 40, 40;
+    --color-text-muted: 110, 110, 110;
+    --color-text-inverted: 230, 230, 230;
+    --color-fill: 236, 252, 203;
+    --muted: 189, 220, 147;
+    --color: 101, 163, 13;
+    --color-button-accent: 101, 163, 13;
+    --color-button-accent-hover: 120, 220, 120;
+    --color-button-muted: 211, 235, 173;
+    --color-nvim-blue: 95, 175, 215;
+    --color-nvim-green: 0, 150, 0;
+  }
 
-    [data-theme='orange'] {
-      --color-text-base: 35, 25, 10;
-      --color-text-muted: 120, 100, 80;
-      --color-text-inverted: 245, 245, 245;
-      --color-fill: 255, 240, 220;
-      --muted: 230, 210, 190;
-      --color: 249, 115, 22;
-      --color-button-accent: 249, 115, 22;
-      --color-button-accent-hover: 255, 150, 60;
-      --color-button-muted: 255, 228, 200;
-      --color-nvim-blue: 95, 175, 215;
-      --color-nvim-green: 0, 150, 0;
-    }
+  [data-theme='orange'] {
+    --color-text-base: 35, 25, 10;
+    --color-text-muted: 120, 100, 80;
+    --color-text-inverted: 245, 245, 245;
+    --color-fill: 255, 240, 220;
+    --muted: 230, 210, 190;
+    --color: 249, 115, 22;
+    --color-button-accent: 249, 115, 22;
+    --color-button-accent-hover: 255, 150, 60;
+    --color-button-muted: 255, 228, 200;
+    --color-nvim-blue: 95, 175, 215;
+    --color-nvim-green: 0, 150, 0;
+  }
 
-    [data-theme='cyber'] {
-      --color-text-base: 130, 130, 130;
-      --color-text-muted: 144, 135, 5;
-      --color-text-inverted: 240, 240, 240;
-      --color-fill: 202, 180, 14;
-      --muted: 50, 50, 50;
-      --color: 205, 21, 43;
-      --color-button-accent: 155, 21, 43;
-      --color-button-accent-hover: 0, 185, 255;
-      --color-button-muted: 249, 239, 6;
-      --color-nvim-blue: 95, 175, 215;
-      --color-nvim-green: 0, 150, 200;
-    }
+  [data-theme='cyber'] {
+    --color-text-base: 130, 130, 130;
+    --color-text-muted: 144, 135, 5;
+    --color-text-inverted: 240, 240, 240;
+    --color-fill: 202, 180, 14;
+    --muted: 50, 50, 50;
+    --color: 205, 21, 43;
+    --color-button-accent: 155, 21, 43;
+    --color-button-accent-hover: 0, 185, 255;
+    --color-button-muted: 249, 239, 6;
+    --color-nvim-blue: 95, 175, 215;
+    --color-nvim-green: 0, 150, 200;
+  }
 
-    /* Luffy theme: energetic, adventurous, warm golden tones with moon/sky accents */
-    [data-theme='luffy'] {
-      --color-text-base: 28, 24, 20; /* warm deep brown for text */
-      --color-text-muted: 110, 96, 80;
-      --color-text-inverted: 255, 255, 255;
-      --color-fill: 255, 249, 230; /* warm parchment-like background */
-      --muted: 245, 238, 220;
-      --color: 255, 183, 28; /* lively golden primary */
-      --color-button-accent: 255, 183, 28;
-      --color-button-accent-hover: 255, 210, 80;
-      --color-button-muted: 255, 244, 230;
-      --luffy-sky: 135, 206, 235; /* subtle sky blue */
-      --luffy-moon: 240, 248, 255; /* moonlight tint */
-      --color-nvim-blue: 95, 175, 215;
-      --color-nvim-green: 0, 150, 0;
-    }
+  /* Luffy theme: energetic, adventurous, warm golden tones with moon/sky accents */
+  [data-theme='luffy'] {
+    --color-text-base: 28, 24, 20; /* warm deep brown for text */
+    --color-text-muted: 110, 96, 80;
+    --color-text-inverted: 255, 255, 255;
+    --color-fill: 255, 249, 230; /* warm parchment-like background */
+    --muted: 245, 238, 220;
+    --color: 255, 183, 28; /* lively golden primary */
+    --color-button-accent: 255, 183, 28;
+    --color-button-accent-hover: 255, 210, 80;
+    --color-button-muted: 255, 244, 230;
+    --luffy-sky: 135, 206, 235; /* subtle sky blue */
+    --luffy-moon: 240, 248, 255; /* moonlight tint */
+    --color-nvim-blue: 95, 175, 215;
+    --color-nvim-green: 0, 150, 0;
   }
 
   .dark {
@@ -117,119 +117,119 @@
     --color-button-muted: 26, 26, 26;
     --color-nvim-blue: 95, 175, 215;
     --color-nvim-green: 135, 215, 135;
+  }
 
-    [data-theme='blue'] {
-      --color-text-base: 248, 250, 252;
-      --color-text-muted: 148, 163, 184;
-      --color-text-inverted: 240, 240, 240;
-      --color-fill: 2, 6, 23;
-      --muted: 51, 65, 85;
-      --color: 59, 130, 246;
-      --color-button-accent: 59, 130, 246;
-      --color-button-accent-hover: 0, 185, 255;
-      --color-button-muted: 30, 41, 59;
-      --color-nvim-blue: 95, 175, 215;
-      --color-nvim-green: 135, 215, 135;
-    }
+  .dark [data-theme='blue'] {
+    --color-text-base: 248, 250, 252;
+    --color-text-muted: 148, 163, 184;
+    --color-text-inverted: 240, 240, 240;
+    --color-fill: 2, 6, 23;
+    --muted: 51, 65, 85;
+    --color: 59, 130, 246;
+    --color-button-accent: 59, 130, 246;
+    --color-button-accent-hover: 0, 185, 255;
+    --color-button-muted: 30, 41, 59;
+    --color-nvim-blue: 95, 175, 215;
+    --color-nvim-green: 135, 215, 135;
+  }
 
-    [data-theme='red'] {
-      --color-text-base: 231, 229, 228;
-      --color-text-muted: 168, 162, 158;
-      --color-text-inverted: 245, 245, 245;
-      --color-fill: 28, 25, 23;
-      --muted: 45, 45, 45;
-      --color: 248, 113, 113;
-      --color-button-accent: 248, 113, 113;
-      --color-button-accent-hover: 220, 50, 70;
-      --color-button-muted: 120, 113, 108;
-      --color-nvim-blue: 95, 175, 215;
-      --color-nvim-green: 135, 215, 135;
-    }
+  .dark [data-theme='red'] {
+    --color-text-base: 231, 229, 228;
+    --color-text-muted: 168, 162, 158;
+    --color-text-inverted: 245, 245, 245;
+    --color-fill: 28, 25, 23;
+    --muted: 45, 45, 45;
+    --color: 248, 113, 113;
+    --color-button-accent: 248, 113, 113;
+    --color-button-accent-hover: 220, 50, 70;
+    --color-button-muted: 120, 113, 108;
+    --color-nvim-blue: 95, 175, 215;
+    --color-nvim-green: 135, 215, 135;
+  }
 
-    [data-theme='green'] {
-      --color-text-base: 230, 230, 230;
-      --color-text-muted: 104, 124, 104;
-      --color-text-inverted: 230, 230, 230;
-      --color-fill: 10, 20, 10;
-      --muted: 54, 64, 54;
-      --color: 132, 204, 22;
-      --color-button-accent: 132, 204, 22;
-      --color-button-accent-hover: 120, 220, 120;
-      --color-button-muted: 34, 44, 34;
-      --color-nvim-blue: 95, 175, 215;
-      --color-nvim-green: 135, 215, 135;
-    }
+  .dark [data-theme='green'] {
+    --color-text-base: 230, 230, 230;
+    --color-text-muted: 104, 124, 104;
+    --color-text-inverted: 230, 230, 230;
+    --color-fill: 10, 20, 10;
+    --muted: 54, 64, 54;
+    --color: 132, 204, 22;
+    --color-button-accent: 132, 204, 22;
+    --color-button-accent-hover: 120, 220, 120;
+    --color-button-muted: 34, 44, 34;
+    --color-nvim-blue: 95, 175, 215;
+    --color-nvim-green: 135, 215, 135;
+  }
 
-    [data-theme='orange'] {
-      --color-text-base: 255, 240, 230;
-      --color-text-muted: 210, 170, 130;
-      --color-text-inverted: 20, 20, 20;
-      --color-fill: 18, 12, 8;
-      --muted: 70, 50, 35;
-      --color: 251, 146, 60;
-      --color-button-accent: 251, 146, 60;
-      --color-button-accent-hover: 253, 186, 116;
-      --color-button-muted: 52, 36, 26;
-      --color-nvim-blue: 95, 175, 215;
-      --color-nvim-green: 135, 215, 135;
-    }
+  .dark [data-theme='orange'] {
+    --color-text-base: 255, 240, 230;
+    --color-text-muted: 210, 170, 130;
+    --color-text-inverted: 20, 20, 20;
+    --color-fill: 18, 12, 8;
+    --muted: 70, 50, 35;
+    --color: 251, 146, 60;
+    --color-button-accent: 251, 146, 60;
+    --color-button-accent-hover: 253, 186, 116;
+    --color-button-muted: 52, 36, 26;
+    --color-nvim-blue: 95, 175, 215;
+    --color-nvim-green: 135, 215, 135;
+  }
 
-    [data-theme='cyber'] {
-      --color-text-base: 252, 255, 54;
-      --color-text-muted: 125, 125, 125;
-      --color-text-inverted: 240, 240, 240;
-      --color-fill: 15, 15, 15;
-      --muted: 50, 50, 50;
-      --color: 90, 237, 251;
-      --color-button-accent: 70, 210, 220;
-      --color-button-accent-hover: 0, 185, 255;
-      --color-button-muted: 25, 81, 86;
-      --color-nvim-blue: 95, 175, 215;
-      --color-nvim-green: 135, 215, 135;
-    }
+  .dark [data-theme='cyber'] {
+    --color-text-base: 252, 255, 54;
+    --color-text-muted: 125, 125, 125;
+    --color-text-inverted: 240, 240, 240;
+    --color-fill: 15, 15, 15;
+    --muted: 50, 50, 50;
+    --color: 90, 237, 251;
+    --color-button-accent: 70, 210, 220;
+    --color-button-accent-hover: 0, 185, 255;
+    --color-button-muted: 25, 81, 86;
+    --color-nvim-blue: 95, 175, 215;
+    --color-nvim-green: 135, 215, 135;
+  }
 
-    /* Dark variant for Luffy theme */
-    [data-theme='luffy'] {
-      --color-text-base: 245, 240, 230;
-      --color-text-muted: 200, 190, 170;
-      --color-text-inverted: 10, 10, 12;
-      --color-fill: 6, 10, 20; /* midnight sky base */
-      --muted: 30, 34, 40;
-      --color: 255, 200, 60; /* slightly muted gold for dark */
-      --color-button-accent: 255, 200, 60;
-      --color-button-accent-hover: 255, 220, 90;
-      --color-button-muted: 12, 14, 20;
-      --luffy-sky: 40, 60, 100; /* darker sky */
-      --luffy-moon: 220, 230, 245; /* cool moonlight */
-      --color-nvim-blue: 95, 175, 215;
-      --color-nvim-green: 135, 215, 135;
-    }
+  /* Dark variant for Luffy theme */
+  .dark [data-theme='luffy'] {
+    --color-text-base: 245, 240, 230;
+    --color-text-muted: 200, 190, 170;
+    --color-text-inverted: 10, 10, 12;
+    --color-fill: 6, 10, 20; /* midnight sky base */
+    --muted: 30, 34, 40;
+    --color: 255, 200, 60; /* slightly muted gold for dark */
+    --color-button-accent: 255, 200, 60;
+    --color-button-accent-hover: 255, 220, 90;
+    --color-button-muted: 12, 14, 20;
+    --luffy-sky: 40, 60, 100; /* darker sky */
+    --luffy-moon: 220, 230, 245; /* cool moonlight */
+    --color-nvim-blue: 95, 175, 215;
+    --color-nvim-green: 135, 215, 135;
+  }
 
-    [data-theme='pink'] {
-      --color-text-base: 255, 240, 245;
-      --color-text-muted: 255, 182, 193;
-      --color-text-inverted: 40, 40, 40;
-      --color-fill: 40, 40, 40;
-      --muted: 110, 110, 110;
-      --color: 255, 105, 180;
-      --color-button-accent: 255, 105, 180;
-      --color-button-accent-hover: 255, 182, 193;
-      --color-button-muted: 255, 240, 245;
-      --color-nvim-blue: 95, 175, 215;
-      --color-nvim-green: 135, 215, 135;
-    }
+  .dark [data-theme='pink'] {
+    --color-text-base: 255, 240, 245;
+    --color-text-muted: 255, 182, 193;
+    --color-text-inverted: 40, 40, 40;
+    --color-fill: 40, 40, 40;
+    --muted: 110, 110, 110;
+    --color: 255, 105, 180;
+    --color-button-accent: 255, 105, 180;
+    --color-button-accent-hover: 255, 182, 193;
+    --color-button-muted: 255, 240, 245;
+    --color-nvim-blue: 95, 175, 215;
+    --color-nvim-green: 135, 215, 135;
   }
 
   body {
     @apply bg-nvim-bg text-nvim-fg font-mono select-none;
+  }
 
-    .c-cursor {
-      position: fixed;
-      z-index: 9999;
-      pointer-events: none;
-      border-radius: 200px;
-      @apply bg-skin-hue/20;
-    }
+  .c-cursor {
+    position: fixed;
+    z-index: 9999;
+    pointer-events: none;
+    border-radius: 200px;
+    @apply bg-skin-hue/20;
   }
 
   ::-webkit-scrollbar {
