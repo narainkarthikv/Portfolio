@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 test('homepage renders the core portfolio surface', async ({ page }) => {
   await page.goto('/');
 
-  await expect(page).toHaveTitle(/AI Augmented Software Engineer/i);
+  await expect(page).toHaveTitle(/AI-Augmented Software Engineer/i);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(
     'Narain Karthik'
   );
@@ -21,7 +21,9 @@ test('homepage renders the core portfolio surface', async ({ page }) => {
   await expect(
     page.getByRole('heading', { name: 'Certifications' })
   ).toBeVisible();
-  await expect(page.locator('#themeSelect')).toHaveAccessibleName('Select theme');
+  await expect(page.locator('#themeSelect')).toHaveAccessibleName(
+    'Select theme'
+  );
   await expect(page.locator('#resume-download')).toHaveAttribute(
     'href',
     '/narainkarthik-cv.pdf'
@@ -34,18 +36,32 @@ test('blog route renders its navigation, theme control, and resume link', async 
   await page.goto('/blog');
 
   await expect(page).toHaveTitle(/\| Blog$/i);
-  await expect(page.getByRole('heading', { name: 'My Blog', level: 2 })).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Back to portfolio' })).toBeVisible();
+  await expect(
+    page.getByRole('heading', { name: 'My Blog', level: 2 })
+  ).toBeVisible();
+  await expect(
+    page.getByRole('link', { name: 'Back to portfolio' })
+  ).toBeVisible();
   await expect(page.locator('#themeSelect')).toBeVisible();
   await expect(page.locator('#resume-download')).toBeVisible();
 
   const backButton = page.getByRole('link', { name: 'Back to portfolio' });
-  const beforeHover = await backButton.evaluate((element) => getComputedStyle(element).backgroundColor);
+  const beforeHover = await backButton.evaluate(
+    (element) => getComputedStyle(element).backgroundColor
+  );
   await backButton.hover();
-  await expect.poll(() => backButton.evaluate((element) => getComputedStyle(element).backgroundColor)).not.toBe(beforeHover);
+  await expect
+    .poll(() =>
+      backButton.evaluate(
+        (element) => getComputedStyle(element).backgroundColor
+      )
+    )
+    .not.toBe(beforeHover);
 
   const heading = page.getByRole('heading', { name: 'My Blog', level: 2 });
-  const headingColor = await heading.evaluate((element) => getComputedStyle(element).color);
+  const headingColor = await heading.evaluate(
+    (element) => getComputedStyle(element).color
+  );
   await heading.hover();
   await expect(heading).toHaveCSS('color', headingColor);
 });
