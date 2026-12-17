@@ -105,6 +105,26 @@
     left: 6px; bottom: 10px;
   }
 
+  #luffy-fab .aura-layer-2,
+  #luffy-fab .aura-sparkle,
+  #luffy-fab .cloud-1,
+  #luffy-fab .cloud-2,
+  #luffy-fab .sparkle-1,
+  #luffy-fab .sparkle-2,
+  #luffy-fab .sparkle-3 {
+    animation-play-state: paused;
+  }
+
+  body[data-theme="luffy"] #luffy-fab .aura-layer-2,
+  body[data-theme="luffy"] #luffy-fab .aura-sparkle,
+  body[data-theme="luffy"] #luffy-fab .cloud-1,
+  body[data-theme="luffy"] #luffy-fab .cloud-2,
+  body[data-theme="luffy"] #luffy-fab .sparkle-1,
+  body[data-theme="luffy"] #luffy-fab .sparkle-2,
+  body[data-theme="luffy"] #luffy-fab .sparkle-3 {
+    animation-play-state: running;
+  }
+
   #luffy-fab button:hover .sparkle-1,
   #luffy-fab button:hover .sparkle-2,
   #luffy-fab button:hover .sparkle-3 {
@@ -145,7 +165,6 @@
   #luffy-fab .luffy-art {
     transform-origin: center;
     transition: transform 180ms cubic-bezier(.2,.9,.3,1), filter 300ms ease;
-    will-change: transform;
   }
   
   #luffy-fab button:hover .aura-layer-1, 

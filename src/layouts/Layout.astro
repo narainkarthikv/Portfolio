@@ -56,24 +56,21 @@ const { theme } = CV.basics;
   </body>
 </html>
 
-<style>
-
-  body{
-    * {
-    @apply rounded-lg;
-    cursor: auto !important;
+<style is:global>
+  body * {
     -webkit-user-drag: none;
-    }
   }
 
   @media screen and (min-width: 640px) and (pointer: fine) {
-    body {
-      * {
-        cursor: none !important;
-      }
+    html.custom-cursor-ready,
+    html.custom-cursor-ready body,
+    html.custom-cursor-ready body * {
+      cursor: none !important;
     }
   }
-  
+</style>
+
+<style>
   a {
     text-decoration: none;
   }

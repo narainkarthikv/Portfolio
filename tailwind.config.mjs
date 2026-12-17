@@ -1,8 +1,4 @@
 /** @type {import('tailwindcss').Config} */
-import daisyui from 'daisyui';
-import scrollbar from 'tailwind-scrollbar';
-import typography from '@tailwindcss/typography';
-
 function withOpacity(variableName) {
   return ({ opacityValue }) => {
     if (opacityValue !== undefined) {
@@ -69,5 +65,5 @@ export default {
       },
     },
   },
-  plugins: [typography, daisyui, scrollbar],
+  plugins: [],
 };

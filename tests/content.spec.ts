@@ -8,6 +8,11 @@ test('resume content and requested skill levels render on the portfolio', async 
   await expect(page.getByText('ConnIT Labs', { exact: true })).toBeVisible();
   await expect(page.getByText('Vegas Consulting', { exact: true })).toBeVisible();
   await expect(page.getByText('Bannari Amman Institute of Technology')).toBeAttached();
+  await expect(page.locator('time[datetime="2025-10-01"]')).toHaveText('Oct 25');
+  await expect(page.locator('time[datetime="2025-09-30"]')).toHaveText('Sep 25');
+  await expect(page.getByText('Now', { exact: true })).toBeVisible();
+  await expect(page.getByRole('region', { name: 'Beginner-level skills' }).locator('strong')).toHaveText('7');
+  await expect(page.getByRole('region', { name: 'Intermediate-level skills' }).locator('strong')).toHaveText('18');
   await expect(
     page.getByText(
       'Build TypeScript, React, and PostgreSQL product features with Claude-assisted workflows, GCP delivery pipelines, and CRM automation.'
@@ -41,10 +46,10 @@ test('resume content and requested skill levels render on the portfolio', async 
   const projects = page.locator('.project-card');
   await expect(projects).toHaveCount(5);
   await expect(projects.filter({ hasText: 'Nmoji' })).toContainText(
-    /local-first emoji search/i
+    /fast emoji search and picker that runs locally/i
   );
   await expect(projects.filter({ hasText: 'Ownlyst' })).toContainText(
-    /private, browser-only notes workspace/i
+    /private notes workspace that runs in your browser/i
   );
   await expect(projects.filter({ hasText: 'Markdown Shop' })).toContainText(
     'JavaScript'

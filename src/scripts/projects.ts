@@ -59,8 +59,6 @@ const projectsRoot = document.querySelector<HTMLElement>(".projects-coverflow");
     const cards = Array.from(
       projectsRoot.querySelectorAll<HTMLElement>(".project-card")
     );
-    const prevButton = projectsRoot.querySelector("[data-projects-prev]");
-    const nextButton = projectsRoot.querySelector("[data-projects-next]");
     const track = projectsRoot.querySelector<HTMLElement>(".projects-track");
     let activeIndex = Math.floor(cards.length / 2);
 
@@ -130,9 +128,6 @@ const projectsRoot = document.querySelector<HTMLElement>(".projects-coverflow");
       applyCoverflow();
     };
 
-    prevButton?.addEventListener("click", () => setActiveIndex(activeIndex - 1));
-    nextButton?.addEventListener("click", () => setActiveIndex(activeIndex + 1));
-
     cards.forEach((card, index) => {
       card.addEventListener("click", () => {
         const isDesktop = window.matchMedia("(min-width: 768px)").matches;
@@ -183,6 +178,14 @@ const projectsRoot = document.querySelector<HTMLElement>(".projects-coverflow");
     };
 
     const mountCaseStudy = (card: HTMLElement) => {
+      // Keep the mounted back face for later toggles. The template is removed
+      // after its first clone, so treating an existing face as mounted makes
+      // the flip control reusable without cloning duplicate content.
+      if (card.querySelector<HTMLElement>(".project-card-back")) {
+        updateCaseStudyView(card, 0);
+        return true;
+      }
+
       const template = card.querySelector<HTMLTemplateElement>("template[data-case-study-template]");
       const shell = card.querySelector<HTMLElement>(".project-card-shell");
       const backFace = template?.content.firstElementChild?.cloneNode(true);
@@ -196,6 +199,15 @@ const projectsRoot = document.querySelector<HTMLElement>(".projects-coverflow");
     projectsRoot.addEventListener("click", (event) => {
       const target = event.target;
       if (!(target instanceof Element)) return;
+      const navigationButton = target.closest<HTMLButtonElement>("[data-projects-prev], [data-projects-next]");
+      if (navigationButton) {
+        event.preventDefault();
+        event.stopPropagation();
+        const direction = navigationButton.hasAttribute("data-projects-next") ? 1 : -1;
+        setActiveIndex(activeIndex + direction);
+        return;
+      }
+
       const button = target.closest<HTMLButtonElement>("[data-project-spin]");
       if (!button) return;
       event.stopPropagation();

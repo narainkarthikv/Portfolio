@@ -1,9 +1,23 @@
-import contextCursor from '@/lib/contextCursor';
-
 const mq = window.matchMedia('(min-width: 640px) and (pointer: fine)');
 if (mq.matches) {
-  contextCursor({
-    radius: 25,
+  let lastPointer: { x: number; y: number } | null = null;
+  const capturePointer = (event: MouseEvent) => {
+    lastPointer = { x: event.clientX, y: event.clientY };
+  };
+  document.addEventListener('mousemove', capturePointer, { passive: true });
+
+  void import('@/lib/contextCursor').then(({ default: contextCursor }) => {
+    contextCursor({ radius: 25 });
+    document.removeEventListener('mousemove', capturePointer);
+    if (lastPointer) {
+      document.dispatchEvent(
+        new MouseEvent('mousemove', {
+          bubbles: true,
+          clientX: lastPointer.x,
+          clientY: lastPointer.y,
+        })
+      );
+    }
   });
 
   const container = document.documentElement;

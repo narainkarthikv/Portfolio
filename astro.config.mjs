@@ -2,9 +2,7 @@
 import { defineConfig } from 'astro/config';
 import tailwind from '@astrojs/tailwind';
 import astroIcon from 'astro-icon';
-import mdx from '@astrojs/mdx';
 import playformCompress from '@playform/compress';
-import react from '@astrojs/react';
 
 // https://astro.build/config
 export default defineConfig({
@@ -12,8 +10,6 @@ export default defineConfig({
   output: 'static',
   integrations: [
     tailwind(),
-    react(),
-    mdx(),
     astroIcon({
       include: {
         mdi: ['*'],

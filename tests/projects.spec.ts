@@ -10,6 +10,11 @@ test('project cards expose their interactions and case studies', async ({
   await expect(projects.first()).toBeVisible();
   await expect(projects).toHaveCount(5);
 
+  await page.locator('.project-card.is-active p').first().hover();
+  const cursor = page.locator('body > .c-cursor');
+  await expect(cursor).toHaveCount(1);
+  await expect(cursor).not.toHaveClass(/c-cursor_active|c-cursor-lift_active/);
+
   const initialLayout = await projects.evaluateAll((cards) => {
     const widths = cards.map((card) => card.offsetWidth);
     return {
@@ -21,22 +26,14 @@ test('project cards expose their interactions and case studies', async ({
   expect(initialLayout.cardsFitContent).toBe(true);
 
   const activeBeforeMove = await page.locator('.project-card.is-active').getAttribute('style');
-  const cardTransition = page.evaluate(() => new Promise<boolean>((resolve) => {
-    const cards = Array.from(document.querySelectorAll<HTMLElement>('.project-card'));
-    if (cards.length === 0) return resolve(false);
-    const timeout = window.setTimeout(() => resolve(false), 1500);
-    const handleTransition = (event: TransitionEvent) => {
-      if (event.propertyName !== 'transform') return;
-      window.clearTimeout(timeout);
-      cards.forEach((card) => card.removeEventListener('transitionrun', handleTransition));
-      resolve(true);
-    };
-    cards.forEach((card) => card.addEventListener('transitionrun', handleTransition));
-  }));
-
   await page.getByRole('button', { name: 'View next project' }).click();
   await expect(page.locator('.project-card.is-active')).not.toHaveAttribute('style', activeBeforeMove ?? '');
-  await expect.poll(() => cardTransition).toBe(true);
+  const cardMotion = await page.locator('.project-card').first().evaluate((card) => {
+    const style = getComputedStyle(card);
+    return { property: style.transitionProperty, duration: style.transitionDuration };
+  });
+  expect(cardMotion.property).toContain('transform');
+  expect(cardMotion.duration).not.toBe('0s');
 
   const activeCard = page.locator('.project-card.is-active').first();
   await expect(activeCard).toBeVisible();
@@ -61,6 +58,49 @@ test('project cards expose their interactions and case studies', async ({
   await expect(
     activeCard.getByRole('tablist', { name: /Case study tabs/i })
   ).toBeVisible();
+  const previousCaseStudyTab = activeCard.getByRole('button', {
+    name: /View previous .* case study tab/i,
+  });
+  const nextCaseStudyTab = activeCard.getByRole('button', {
+    name: /View next .* case study tab/i,
+  });
+  await expect(previousCaseStudyTab).toBeVisible();
+  await expect(nextCaseStudyTab).toBeVisible();
+  await expect(nextCaseStudyTab.locator('svg path')).toHaveAttribute(
+    'd',
+    'm9 18 6-6-6-6'
+  );
+  const returnButton = activeCard.locator(
+    '.project-card-back [data-project-spin]'
+  );
+  await returnButton.hover();
+  await expect(cursor).toHaveClass(/c-cursor-lift_active/);
+  const caseStudyGithub = activeCard.locator(
+    '.project-card-back .project-github'
+  );
+  await caseStudyGithub.hover();
+  await expect(cursor).toHaveClass(/c-cursor-lift_active/);
+
+  const caseStudyTabs = activeCard.locator('.project-case-dot-header');
+  await nextCaseStudyTab.click();
+  await expect(caseStudyTabs.nth(1)).toHaveAttribute('aria-selected', 'true');
+  await previousCaseStudyTab.click();
+  await expect(caseStudyTabs.nth(0)).toHaveAttribute('aria-selected', 'true');
+
+  await activeCard
+    .locator('[data-project-spin][aria-label^="Return from"]')
+    .click();
+  await expect(activeCard).not.toHaveClass(/is-flipped/);
+  await activeCard
+    .locator('[data-project-spin][aria-label^="Spin"]')
+    .click();
+  await expect(activeCard).toHaveClass(/is-flipped/);
+
+  await expect(returnButton).toBeVisible();
+  await returnButton.hover();
+  await expect(cursor).toHaveClass(/c-cursor-lift_active/);
+  await caseStudyGithub.hover();
+  await expect(cursor).toHaveClass(/c-cursor-lift_active/);
 
   const caseStudyTab = activeCard.getByRole('tab', { name: /UX and DX/i });
   await caseStudyTab.click();

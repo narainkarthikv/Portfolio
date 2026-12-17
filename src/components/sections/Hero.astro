@@ -21,8 +21,12 @@ const { name, fullName, label, image } = basics
             width={360}
             id="profileImage"
             data-default-src={image}
+            data-default-srcset="/pfp-128.webp 128w, /pfp-256.webp 256w, /pfp.webp 360w"
             data-luffy-src="/luffy-pfp.webp"
+            data-luffy-srcset="/luffy-pfp-128.webp 128w, /luffy-pfp-256.webp 256w, /luffy-pfp.webp 360w"
             src={image}
+            srcset="/pfp-128.webp 128w, /pfp-256.webp 256w, /pfp.webp 360w"
+            sizes="(min-width: 640px) 128px, (min-width: 361px) 25vw, 88px"
             alt={`Profile of ${name}`}
             loading='eager'
             decoding="async"
@@ -87,7 +91,7 @@ const { name, fullName, label, image } = basics
         </div>
         
         <div
-          class="footer-button flex h-40 w-36 flex-col place-items-center rounded-3xl sm:bg-skin-muted p-4 transition-[transform,background-color,color] rotate-0 bg-skin-muted sm:rotate-2 sm:hover:rotate-0 sm:hover:bg-skin-button-accent text-skin-hue sm:hover:text-skin-inverted max-sm:hidden print:hidden" data-ccursor="lift"
+          class="footer-button flex h-40 w-36 flex-col place-items-center rounded-3xl sm:bg-skin-muted p-4 transition-[transform,background-color,color] rotate-0 bg-skin-muted sm:rotate-2 sm:hover:rotate-0 sm:hover:bg-skin-button-accent text-skin-base sm:hover:text-skin-inverted max-sm:hidden print:hidden" data-ccursor="lift"
         >
           <Icon name='ri:command-fill' class='flex-1 w-1/2'/>
           <p class="font-mono font-bold text-center">Open options</p>

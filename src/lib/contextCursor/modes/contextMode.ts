@@ -1,192 +1,195 @@
 import { TweenLite } from 'gsap';
-import { getMoveIndex, isElHasProperty, getStyleProp } from '../chunks';
+import { isElHasProperty } from '../chunks';
 import propNames from '../propNames';
 
 const contextMode = (
   cursor: HTMLElement,
-  props: CProps,
-  interactElements: NodeListOf<Element>
+  props: CProps
 ) => {
-  const parallaxSpeed = {
-    cursor: props.parallaxIndex,
-    target: props.parallaxIndex * 1.5,
-  };
   let isHovered: boolean = false;
+  let cursorReady = false;
   let cursorTarget: HTMLElement = null;
+  let pointerX = 0;
+  let pointerY = 0;
+  let targetResizeObserver: ResizeObserver | null = null;
+
+  const getCursorBorderRadius = (element: HTMLElement) => {
+    const size = Math.min(element.clientWidth, element.clientHeight);
+    const radiusToken = window.getComputedStyle(element).borderRadius.split(/[ /]+/)[0];
+    const parsedRadius = Number.parseFloat(radiusToken);
+    const targetRadius = radiusToken.endsWith('%')
+      ? (size * parsedRadius) / 100
+      : parsedRadius;
+    return Math.max(Number.isFinite(targetRadius) ? targetRadius : 0, Math.min(8, size / 2));
+  };
+
+  const syncCursorToTarget = () => {
+    if (!cursorTarget) return;
+    const rect = cursorTarget.getBoundingClientRect();
+    const padding = isElHasProperty(cursorTarget, propNames.noPadding)
+      ? 0
+      : props.hoverPadding;
+
+    TweenLite.to(cursor, props.transitionSpeed, {
+      x: rect.left - padding,
+      y: rect.top - padding,
+      borderRadius: getCursorBorderRadius(cursorTarget) + padding,
+      width: rect.width + padding * 2,
+      height: rect.height + padding * 2,
+      ease: 'power2.out',
+      overwrite: 'auto',
+    });
+  };
+
+  const findCursorTarget = (target: EventTarget | null) =>
+    target instanceof Element
+      ? (target.closest(`[${propNames.dataAttr}]`) as HTMLElement | null)
+      : null;
+
+  const refreshCursorTarget = () => {
+    const nextTarget = findCursorTarget(document.elementFromPoint(pointerX, pointerY));
+    if (nextTarget === cursorTarget) {
+      if (nextTarget) syncCursorToTarget();
+      return;
+    }
+
+    if (cursorTarget) handleMouseOut(pointerX, pointerY);
+    if (nextTarget) handleMouseOver(nextTarget);
+  };
+
+  const observeCursorTarget = () => {
+    targetResizeObserver?.disconnect();
+    if (!cursorTarget || !('ResizeObserver' in window)) return;
+
+    targetResizeObserver = new ResizeObserver(() => refreshCursorTarget());
+    let element: HTMLElement | null = cursorTarget;
+    while (element && element !== document.documentElement) {
+      targetResizeObserver.observe(element);
+      element = element.parentElement;
+    }
+  };
 
   const moveCursor = (e: MouseEvent) => {
-    // If element is not hovered
+    if (!cursorReady) {
+      TweenLite.set(cursor, {
+        x: e.clientX - props.radius / 2,
+        y: e.clientY - props.radius / 2,
+      });
+      cursorReady = true;
+      document.documentElement.classList.add('custom-cursor-ready');
+    }
+    // Once a target is hovered, the clear outline stays wrapped around its
+    // bounds. Pointer movement no longer shifts or resizes the target overlay.
     if (!isHovered) {
       TweenLite.to(cursor, props.transitionSpeed, {
         x: e.clientX - props.radius / 2,
         y: e.clientY - props.radius / 2,
+        overwrite: 'auto',
       });
-      // If eleemnt is hovered
-    } else {
-      const borderRadius = Number(
-        window.getComputedStyle(cursorTarget).borderRadius.slice(0, -2) as any
-      );
-      // For "LIFT" mode
-      if (isElHasProperty(cursorTarget, propNames.lift)) {
-        TweenLite.to(cursorTarget, props.transitionSpeed, {
-          x: getMoveIndex(
-            e.clientX,
-            cursorTarget.getBoundingClientRect().left,
-            cursorTarget.clientWidth,
-            parallaxSpeed.target
-          ),
-          y: getMoveIndex(
-            e.clientY,
-            cursorTarget.getBoundingClientRect().top,
-            cursorTarget.clientHeight,
-            parallaxSpeed.target
-          ),
-          scale: 1.1,
-          boxShadow: getStyleProp('--ghost-shadow'),
-        });
-        TweenLite.to(cursor, props.transitionSpeed, {
-          filter: 'blur(8px)',
-          x:
-            cursorTarget.getBoundingClientRect().left +
-            (e.clientX -
-              cursorTarget.getBoundingClientRect().left -
-              cursorTarget.clientWidth / 2) /
-              parallaxSpeed.cursor,
-          y:
-            cursorTarget.getBoundingClientRect().top +
-            (e.clientY -
-              cursorTarget.getBoundingClientRect().top -
-              cursorTarget.clientHeight / 2) /
-              parallaxSpeed.cursor,
-          backgroundImage: `radial-gradient(circle at ${
-            e.clientX - cursorTarget.getBoundingClientRect().left
-          }px ${
-            e.clientY - cursorTarget.getBoundingClientRect().top
-          }px, rgba(255,255,255,0.4), rgba(255,255,255,0))`,
-        });
-        // For default "PARALLAX" mode
-      } else {
-        TweenLite.to(cursor, props.transitionSpeed, {
-          x:
-            cursorTarget.getBoundingClientRect().left -
-            (isElHasProperty(cursorTarget, propNames.noPadding)
-              ? null
-              : props.hoverPadding) +
-            (isElHasProperty(cursorTarget, propNames.noParallax)
-              ? 0
-              : (e.clientX -
-                  cursorTarget.getBoundingClientRect().left -
-                  cursorTarget.clientWidth / 2) /
-                parallaxSpeed.cursor),
-          y:
-            cursorTarget.getBoundingClientRect().top -
-            (isElHasProperty(cursorTarget, propNames.noPadding)
-              ? null
-              : props.hoverPadding) +
-            (isElHasProperty(cursorTarget, propNames.noParallax)
-              ? 0
-              : (e.clientY -
-                  cursorTarget.getBoundingClientRect().top -
-                  cursorTarget.clientHeight / 2) /
-                parallaxSpeed.cursor),
-          borderRadius:
-            borderRadius *
-            (isElHasProperty(cursorTarget, propNames.noPadding) ? 1 : 1.5),
-          width:
-            cursorTarget.clientWidth +
-            (isElHasProperty(cursorTarget, propNames.noPadding)
-              ? null
-              : props.hoverPadding * 2),
-          height:
-            cursorTarget.clientHeight +
-            (isElHasProperty(cursorTarget, propNames.noPadding)
-              ? null
-              : props.hoverPadding * 2),
-        });
-        // For "NO PARALLAX" property
-        if (!isElHasProperty(cursorTarget, propNames.noParallax)) {
-          TweenLite.to(cursorTarget, props.transitionSpeed, {
-            x: -getMoveIndex(
-              e.clientX,
-              cursorTarget.getBoundingClientRect().left,
-              cursorTarget.clientWidth,
-              parallaxSpeed.target
-            ),
-            y: -getMoveIndex(
-              e.clientY,
-              cursorTarget.getBoundingClientRect().top,
-              cursorTarget.clientHeight,
-              parallaxSpeed.target
-            ),
-          });
-        }
-      }
     }
   };
 
-  const handleMouseOver = (e: MouseEvent) => {
+  const handleMouseOver = (target: HTMLElement) => {
     isHovered = true;
-    cursorTarget = e.target as HTMLElement;
-    const borderRadius = Number(
-      window.getComputedStyle(cursorTarget).borderRadius.slice(0, -2) as any
-    );
+    cursorTarget = target;
+    // Hover expands the cursor into a clear outline; remove any inline sheen
+    // left by an earlier interaction rather than adding a glass highlight.
+    cursor.style.backgroundImage = 'none';
+    TweenLite.to(cursor, Math.max(props.transitionSpeed, 0.38), {
+      scale: 1.025,
+      ease: 'elastic.out(1, 0.75)',
+      overwrite: 'auto',
+    });
+    TweenLite.to(cursorTarget, Math.max(props.transitionSpeed, 0.38), {
+      scale: 1.025,
+      ease: 'elastic.out(1, 0.75)',
+      overwrite: 'auto',
+    });
 
     if (isElHasProperty(cursorTarget, propNames.lift)) {
       cursor.classList.add('c-cursor-lift_active');
-      TweenLite.to(cursor, props.transitionSpeed, {
-        borderRadius: borderRadius,
-        width: cursorTarget.clientWidth,
-        height: cursorTarget.clientHeight,
-        scale: 1.1,
-      });
     } else {
       cursor.classList.add('c-cursor_active');
     }
+    observeCursorTarget();
+    syncCursorToTarget();
   };
 
-  const handleMouseOut = (e: MouseEvent) => {
+  const handleMouseOut = (x: number, y: number) => {
     isHovered = false;
     cursor.classList.remove('c-cursor_active');
     cursor.classList.remove('c-cursor-lift_active');
+    const target = cursorTarget;
+    targetResizeObserver?.disconnect();
 
     TweenLite.to(cursor, props.transitionSpeed, {
-      x: e.clientX - props.radius / 2,
-      y: e.clientY - props.radius / 2,
+      x: x - props.radius / 2,
+      y: y - props.radius / 2,
       width: props.radius,
       height: props.radius,
       borderRadius: '100px',
       scale: 1,
+      ease: 'power2.out',
       backgroundImage: 'none',
-      filter: 'blur(0px)',
+      overwrite: 'auto',
     });
-    TweenLite.to(cursorTarget, props.transitionSpeed, {
-      x: 0,
-      y: 0,
-      scale: 1,
-      boxShadow: '0 7px 15px rgba(0,0,0,0.0)',
-    });
+    if (target) {
+      TweenLite.to(target, Math.max(props.transitionSpeed, 0.3), {
+        scale: 1,
+        ease: 'power2.out',
+        overwrite: 'auto',
+      });
+    }
+    cursorTarget = null;
   };
+
+  // Delegate hover handling so controls cloned from case study templates are
+  // interactive too, without observing or rebinding the DOM after each flip.
+  document.addEventListener('mouseover', (event: MouseEvent) => {
+    pointerX = event.clientX;
+    pointerY = event.clientY;
+    const target = findCursorTarget(event.target);
+    if (!target) return;
+    if (event.relatedTarget instanceof Node && target.contains(event.relatedTarget)) {
+      return;
+    }
+    if (cursorTarget === target) return;
+    if (cursorTarget) handleMouseOut(pointerX, pointerY);
+    handleMouseOver(target);
+  });
+
+  document.addEventListener('mouseout', (event: MouseEvent) => {
+    pointerX = event.clientX;
+    pointerY = event.clientY;
+    const target = findCursorTarget(event.target);
+    if (!target || target !== cursorTarget) return;
+    if (event.relatedTarget instanceof Node && target.contains(event.relatedTarget)) {
+      return;
+    }
+    handleMouseOut(pointerX, pointerY);
+  });
+
+  document.addEventListener('customcursor:refresh', () => {
+    refreshCursorTarget();
+  });
+
+  window.addEventListener('scroll', () => {
+    refreshCursorTarget();
+  }, { passive: true, capture: true });
 
   // Event listeners
   document.addEventListener('mousewheel', (e: WheelEvent) => {
-    handleMouseOut(e);
+    pointerX = e.clientX;
+    pointerY = e.clientY;
+    handleMouseOut(pointerX, pointerY);
   });
 
   document.addEventListener('mousemove', (e: MouseEvent) => {
+    pointerX = e.clientX;
+    pointerY = e.clientY;
     moveCursor(e);
   });
 
-  interactElements.forEach((item) => {
-    item.addEventListener('mouseenter', (e: MouseEvent) => {
-      handleMouseOver(e);
-    });
-  });
-
-  interactElements.forEach((item) => {
-    item.addEventListener('mouseleave', (e: MouseEvent) => {
-      handleMouseOut(e);
-    });
-  });
 };
 
 export default contextMode;
